@@ -241,6 +241,7 @@ footer a{color:#D6DEEA}
       <a href="#videos">影片</a>
       <a href="#articles">文章</a>
       <a href="#about">關於白律師</a>
+      <a href="#media">媒體專訪</a>
     </nav>
   </div>
 </header>
@@ -450,6 +451,17 @@ footer a{color:#D6DEEA}
       </div>
     </div>
   </section>
+
+  <section id="media">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">媒體</p>
+        <h2>媒體專訪</h2>
+        <p class="lede">白宗弘律師受邀於電視節目受訪與評析，點擊影片播放。</p>
+      </div>
+      <div class="grid" id="mediaGrid"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -511,6 +523,11 @@ const CONFIG = {
     { id: "jr4CBNIfLzM", title: "H16 讀心術" },
     { id: "T1YD5KOhjWY", title: "H15 話・術" },
     { id: "tNOD2QJWpFw", title: "E9-3 只在租約上簽個名，竟要替媽媽的死賠房東？！" }
+  ],
+  // 媒體專訪：{ id, title, source }
+  media: [
+    { id: "XtGPY21sk2w", title: "中天第52法庭專訪", source: "米糠毒油續審案——白宗弘律師受訪評析（出處：中天電視《第52法庭》）" },
+    { id: "kB2_Qrx37FM", title: "超視美的in台灣專訪", source: "天秤的兩端・善惡的辯論家——白宗弘律師專訪（出處：超視33台《美的in台灣》）" }
   ],
   // 文章：{ title, summary, url, date }
   articles: [
@@ -661,6 +678,22 @@ if (CONFIG.videos.length) {
   });
 } else {
   vg.innerHTML = `<div class="empty">影片即將上架，請先前往 <a href="https://www.youtube.com/@Lawyer_Pai_CaseLaw" target="_blank" rel="noopener">YouTube 白律師法律案例</a> 或 <a href="https://www.youtube.com/@Lawyer_Pai_LawLanguage" target="_blank" rel="noopener">YouTube 白律師說法</a> 觀看。</div>`;
+}
+
+/* 媒體專訪：點擊才載入 iframe */
+const mg = $("#mediaGrid");
+if (mg && CONFIG.media && CONFIG.media.length) {
+  mg.innerHTML = CONFIG.media.map(v => `<article class="card">
+    <button class="vid" type="button" data-id="${esc(v.id)}" aria-label="播放：${esc(v.title)}">
+      <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="play"><i>▶</i></span></button>
+    <h3>${esc(v.title)}</h3>
+    <p>${esc(v.source)}</p>
+  </article>`).join("");
+  mg.addEventListener("click", e => {
+    const b = e.target.closest(".vid"); if (!b || b.querySelector("iframe")) return;
+    b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
 }
 
 /* 文章、案例 */
