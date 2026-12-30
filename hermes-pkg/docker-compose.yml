@@ -1,0 +1,34 @@
+# Hermes 定案架構（2026-12-30）：單一 VPS＋單一大腦供應直連，無中間層。
+# 一鍵轉移：整個 hermes/ 資料夾打包 → 新主機放好 → docker compose up -d。
+# 秘密只放同目錄 .env（權限 600），不寫進本檔。
+services:
+  hermes:
+    build: .
+    container_name: hermes-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=${TZ:-Asia/Taipei}
+    volumes:
+      # 全部狀態（config、記憶 SQLite、技能）都在 ./data，搬家就是搬這個目錄。
+      - ./data:/home/hermes/.hermes
+    # 前台執行 gateway（Telegram long polling，不用 webhook、無對外埠）。
+    # 首次 build 後請先核對子指令名稱：docker compose run --rm hermes gateway --help
+    command: ["gateway", "run"]
+
+  usage-guard:
+    image: python:3.12-slim
+    container_name: hermes-usage-guard
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=${TZ:-Asia/Taipei}
+    volumes:
+      - ./usage-guard:/guard:ro
+      - ./data:/data
+      # 為了在硬上限熔斷時能停 hermes 容器；不掛此 socket 時 guard 退化為
+      # 只寫 CIRCUIT_OPEN 旗標＋TG 警示（hermes 下次啟動會被 entrypoint 擋下）。
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: ["python", "/guard/guard.py"]

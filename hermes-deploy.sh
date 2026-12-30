@@ -53,7 +53,7 @@ HOST_HOME="/home/hermes"
 # 董事長 iPhone（Termius 產生）公開金鑰：執行前把下面整行換成實際公鑰再跑。
 # 未填（仍是佔位字串）時本腳本會略過此把並警告，不會因此中止；
 # 但 authorized_keys 至少要有一把有效金鑰（Muse 備援已內建），否則絕不停用密碼。
-CHAIRMAN_PUBKEY="CHAIRMAN_PUBKEY_PLACEHOLDER"
+CHAIRMAN_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHcctaf9wcqdb94kQfSKhynMmPbCJa62qOSEpo/Guz6J chairman-termius"
 # Muse 本機備援公開金鑰（~/.ssh/id_ed25519.pub，沿用永久方案草案，2026-12-30 讀取）：
 MUSE_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIDaFV6LQaXjYCbiSurbaJFC4V8sOS2QffoF771X/YXV hatch"
 
