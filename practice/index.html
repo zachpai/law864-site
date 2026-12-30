@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="外語練習" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <title>90天法律外語練習</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-2: #eceef2;
+        --ink: #16202e;
+        --ink-soft: #4a5768;
+        --ink-faint: #8494a7;
+        --line: #d9dee6;
+        --accent: #8a6d1f;
+        --accent-strong: #6f560f;
+        --accent-soft: #f3ecd7;
+        --navy: #1c2b3f;
+        --navy-ink: #f2f4f8;
+        --playing: #fdf6dd;
+        --shadow: 0 1px 2px rgba(22, 32, 46, .06), 0 8px 24px rgba(22, 32, 46, .06);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e141d;
+          --surface: #18222f;
+          --surface-2: #212e3f;
+          --ink: #eef1f6;
+          --ink-soft: #aeb9c8;
+          --ink-faint: #71808f;
+          --line: #2c3a4c;
+          --accent: #d9b45c;
+          --accent-strong: #e8c96e;
+          --accent-soft: #2c2c1c;
+          --navy: #0a0f16;
+          --navy-ink: #eef1f6;
+          --playing: #2a2f1c;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+
+      /* ---------- 頁首進度 ---------- */
+      .masthead {
+        background: var(--navy);
+        color: var(--navy-ink);
+        border-radius: var(--radius);
+        padding: 22px 22px 20px;
+        box-shadow: var(--shadow);
+      }
+      .masthead h1 {
+        margin: 0 0 4px;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: .02em;
+      }
+      .masthead .sub {
+        margin: 0 0 16px;
+        font-size: .92rem;
+        color: #9fb0c3;
+      }
+      .progress-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .progress-big { font-size: 1.05rem; font-weight: 700; }
+      .progress-big .num { font-size: 1.7rem; font-weight: 800; color: var(--accent); }
+      @media (prefers-color-scheme: light) { .progress-big .num { color: #e3c169; } }
+      .progress-end { font-size: .85rem; color: #9fb0c3; text-align: right; }
+      .progress-track {
+        height: 8px;
+        border-radius: 99px;
+        background: rgba(255,255,255,.16);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: var(--accent);
+        background: #d9b45c;
+        width: 0%;
+        transition: width .6s ease;
+      }
+      .progress-note { margin: 10px 0 0; font-size: .85rem; color: #9fb0c3; }
+
+      /* ---------- 語言分頁 ---------- */
+      .langtabs {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .langtabs button {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: .98rem;
+        font-weight: 700;
+        padding: 9px 16px;
+        min-height: 44px;
+        border-radius: 99px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .langtabs button .lname { font-weight: 600; font-size: .85rem; opacity: .75; margin-left: 4px; }
+      .langtabs button[aria-pressed="true"] {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: var(--navy-ink);
+      }
+      @media (prefers-color-scheme: dark) {
+        .langtabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1405; }
+      }
+      .lang-panel[hidden] { display: none; }
+
+      /* ---------- 合併卡：同句多語並列 ---------- */
+      .line {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 11px 8px;
+        margin: 0 -8px;
+        border-radius: 10px;
+        transition: background .25s ease;
+      }
+      .line + .line { border-top: 1px solid var(--line); }
+      .line.is-playing { background: var(--playing); }
+      .line-body { flex: 1; min-width: 0; }
+      .line-lang {
+        display: inline-block;
+        font-size: .78rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        color: var(--accent-strong);
+        background: var(--accent-soft);
+        border-radius: 6px;
+        padding: 1px 8px;
+        margin-bottom: 5px;
+      }
+      .zh-line { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 6px; }
+
+      /* ---------- 控制列（可隱藏） ---------- */
+      .controls {
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 12px 16px 14px;
+      }
+      .controls-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .controls-title { font-size: .95rem; font-weight: 800; color: var(--ink); }
+      .controls-toggle {
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: .88rem;
+        font-weight: 700;
+        border-radius: 99px;
+        padding: 6px 14px;
+        min-height: 36px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .controls-toggle svg { width: 14px; height: 14px; transition: transform .25s ease; }
+      .controls-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+      .controls-body { margin-top: 12px; display: flex; flex-direction: column; gap: 14px; }
+      .controls-body.collapsed { display: none; }
+      .control-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .control-label {
+        font-size: .88rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        min-width: 3.2em;
+      }
+      .seg {
+        display: inline-flex;
+        background: var(--surface-2);
+        border-radius: 99px;
+        padding: 3px;
+        gap: 3px;
+      }
+      .seg button {
+        border: 0;
+        background: transparent;
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 600;
+        padding: 8px 18px;
+        min-height: 40px;
+        border-radius: 99px;
+        cursor: pointer;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--navy);
+        color: var(--navy-ink);
+      }
+      @media (prefers-color-scheme: dark) {
+        .seg button[aria-pressed="true"] { background: var(--accent); color: #1a1405; }
+      }
+      .speed-wrap { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 200px; }
+      input[type="range"] {
+        flex: 1;
+        accent-color: var(--accent);
+        height: 36px;
+        cursor: pointer;
+      }
+      .speed-val {
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        font-size: 1rem;
+        min-width: 3.4em;
+        text-align: right;
+      }
+      .speed-marks {
+        display: flex;
+        justify-content: space-between;
+        font-size: .75rem;
+        color: var(--ink-faint);
+        margin-top: -8px;
+        padding-left: calc(3.2em + 12px);
+      }
+
+      /* ---------- 選天數面板（可隱藏） ---------- */
+      .daypicker {
+        margin-top: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 12px 16px 14px;
+      }
+      .daypicker-body { margin-top: 12px; }
+      .daypicker-body.collapsed { display: none; }
+      .daypicker-meta {
+        font-size: .9rem;
+        color: var(--ink-soft);
+        margin: 0 0 10px;
+        line-height: 1.5;
+      }
+      .daypicker-meta strong { color: var(--ink); }
+      .daypicker-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+        gap: 8px;
+      }
+      .day-chip {
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        color: var(--ink);
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 700;
+        border-radius: 10px;
+        padding: 9px 4px;
+        min-height: 44px;
+        cursor: pointer;
+        line-height: 1.2;
+      }
+      .day-chip small { display: block; font-size: .72rem; font-weight: 600; color: var(--ink-faint); margin-top: 2px; }
+      .day-chip[aria-pressed="true"] {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: var(--navy-ink);
+      }
+      .day-chip[aria-pressed="true"] small { color: inherit; opacity: .75; }
+      @media (prefers-color-scheme: dark) {
+        .day-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1405; }
+      }
+      .day-chip.is-today-chip { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+      .daypicker-actions {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .day-nav-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: .92rem;
+        font-weight: 700;
+        border-radius: 99px;
+        padding: 8px 16px;
+        min-height: 40px;
+        cursor: pointer;
+      }
+      .day-nav-btn:disabled { opacity: .4; cursor: default; }
+      .daypicker-actions .seg { margin-left: auto; }
+      .daypicker-hint { margin: 10px 0 0; font-size: .85rem; color: var(--ink-faint); line-height: 1.5; }
+      .back-to-picker {
+        margin-top: 12px;
+        border: 0;
+        background: transparent;
+        color: var(--accent-strong);
+        font: inherit;
+        font-size: .9rem;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 6px 2px;
+        min-height: 36px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* ---------- 每日區塊 ---------- */
+      .day {
+        margin-top: 28px;
+        scroll-margin-top: 16px;
+      }
+      .day[hidden] { display: none; }
+      .day.is-target {
+        outline: 2px solid var(--accent);
+        outline-offset: 6px;
+        border-radius: 10px;
+      }
+      .day-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 0 2px;
+      }
+      .day-title { margin: 0; font-size: 1.25rem; font-weight: 800; }
+      .day-title .date { color: var(--ink-faint); font-weight: 600; font-size: .95rem; margin-left: 8px; }
+      .day-scene { margin: 2px 0 0; color: var(--accent-strong); font-weight: 700; font-size: 1rem; }
+      .day.is-today .day-title::after {
+        content: "今天";
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 10px;
+        font-size: .78rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 99px;
+        padding: 2px 10px;
+      }
+      .play-all {
+        border: 1px solid var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 700;
+        border-radius: 99px;
+        padding: 9px 18px;
+        min-height: 44px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .play-all:active { transform: scale(.98); }
+      .play-all.playing { background: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .play-all.playing { color: #1a1405; } }
+
+      .cards { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+      .sec-head {
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-size: 1.08rem;
+        font-weight: 800;
+        letter-spacing: .04em;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px 18px 14px;
+      }
+      .card-num {
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--ink-faint);
+        letter-spacing: .08em;
+        margin-bottom: 4px;
+      }
+      .en {
+        font-family: "Times New Roman", "PMingLiU", "新細明體", Georgia, serif;
+        font-size: 1.32rem;
+        line-height: 1.5;
+        font-weight: 600;
+        margin: 0;
+        overflow-wrap: break-word;
+      }
+      .lang-ja .en { font-family: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", "PMingLiU", serif; font-weight: 500; }
+      .lang-ko .en { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-weight: 600; font-size: 1.22rem; }
+      .en ruby rt { font-size: .52em; font-weight: 400; color: var(--ink-soft); letter-spacing: .04em; }
+      .zh {
+        margin: 8px 0 0;
+        font-size: 1.05rem;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+      .hanja {
+        margin: 8px 0 0;
+        font-size: .95rem;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+      .hanja .tag, .grammar .tag, .zh .tag {
+        display: inline-block;
+        font-size: .75rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        color: var(--accent-strong);
+        background: var(--accent-soft);
+        border-radius: 6px;
+        padding: 1px 7px;
+        margin-right: 7px;
+        vertical-align: 1px;
+      }
+      .grammar {
+        margin: 10px 0 0;
+        font-size: .93rem;
+        color: var(--ink-soft);
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 9px 12px;
+        line-height: 1.65;
+      }
+      body.mode-pure .zh, body.mode-pure .hanja, body.mode-pure .grammar { display: none; }
+      .play-btn {
+        flex: none;
+        width: 46px;
+        height: 46px;
+        min-height: 46px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--navy);
+        color: #fff;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 24px;
+      }
+      .play-btn:active { transform: scale(.95); }
+      .play-btn svg { width: 20px; height: 20px; display: block; }
+      .line.is-playing .play-btn { background: var(--accent); }
+      .play-btn .icon-stop { display: none; }
+      .line.is-playing .play-btn .icon-play { display: none; }
+      .line.is-playing .play-btn .icon-stop { display: block; }
+
+      .foot {
+        margin-top: 34px;
+        text-align: center;
+        color: var(--ink-faint);
+        font-size: .85rem;
+      }
+      .play-tip {
+        display: none;
+        margin-top: 16px;
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        font-size: .95rem;
+        font-weight: 600;
+      }
+      .play-tip.show { display: block; }
+
+      @media (max-width: 480px) {
+        .wrap { padding: 14px 12px 36px; }
+        .masthead { padding: 18px 16px 16px; }
+        .en { font-size: 1.24rem; }
+        .lang-ko .en { font-size: 1.16rem; }
+        .play-btn { width: 44px; height: 44px; min-height: 44px; }
+        .speed-marks { padding-left: 0; }
+        .langtabs button { padding: 8px 13px; font-size: .93rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="masthead">
+        <h1>90 天法律外語練習</h1>
+        <p class="sub">每天五句法律諮詢現場句，分三組練——同一句先顯示中文，再並列日韓、英德、西義拉對照，精聽、複誦、跟上語速。</p>
+        <div class="progress-row">
+          <div class="progress-big">第 <span class="num" id="curDay">–</span> 天 <span style="font-weight:600; font-size:.95rem;">／ 共 90 天</span></div>
+          <div class="progress-end">驗收日<br />2027-03-19</div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="計畫進度" aria-valuemin="0" aria-valuemax="90" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-note" id="progressNote"></p>
+      </header>
+
+      <nav class="langtabs" id="langTabs" aria-label="外語組別分頁"></nav>
+
+      <div class="play-tip" id="playTip" role="status"></div>
+
+      <section class="controls" aria-label="練習設定">
+        <div class="controls-head">
+          <span class="controls-title">練習設定</span>
+          <button type="button" class="controls-toggle" id="controlsToggle" aria-expanded="true" aria-controls="controlsBody">
+            <span id="controlsToggleText">隱藏設定</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="controls-body" id="controlsBody">
+          <div class="control-row">
+            <span class="control-label" id="modeLabel">顯示</span>
+            <div class="seg" role="group" aria-labelledby="modeLabel">
+              <button type="button" id="modeBoth" aria-pressed="true">原句＋中文</button>
+              <button type="button" id="modeEn" aria-pressed="false">純原句</button>
+            </div>
+          </div>
+          <div>
+            <div class="control-row">
+              <label class="control-label" for="speed">語速</label>
+              <div class="speed-wrap">
+                <input type="range" id="speed" min="0.6" max="1.2" step="0.05" value="0.85" aria-describedby="speedVal" />
+                <span class="speed-val" id="speedVal">0.85x</span>
+              </div>
+            </div>
+            <div class="speed-marks" aria-hidden="true"><span>慢 0.6x</span><span>1.0x</span><span>快 1.2x</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="daypicker" id="dayPicker" aria-label="選擇天數">
+        <div class="controls-head">
+          <span class="controls-title">選天數</span>
+          <button type="button" class="controls-toggle" id="dayPickerToggle" aria-expanded="true" aria-controls="dayPickerBody">
+            <span id="dayPickerToggleText">隱藏面板</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="daypicker-body" id="dayPickerBody">
+          <p class="daypicker-meta" id="dayPickerMeta"></p>
+          <div class="daypicker-grid" id="dayPickerGrid" role="group" aria-label="天數按鈕"></div>
+          <div class="daypicker-actions">
+            <button type="button" class="day-nav-btn" id="dayPrev">← 上一天</button>
+            <button type="button" class="day-nav-btn" id="dayNext">下一天 →</button>
+            <div class="seg" role="group" aria-label="顯示方式">
+              <button type="button" id="viewAll" aria-pressed="true">全部顯示</button>
+              <button type="button" id="viewSingle" aria-pressed="false">只看這一天</button>
+            </div>
+          </div>
+          <p class="daypicker-hint">點天數按鈕直接跳到那一天，不用一直往下拉；切到「只看這一天」，頁面只留選中的那一天，換天再回來點就好。練別組時，天數按鈕會自動換成那一組的天數。</p>
+        </div>
+      </section>
+
+      <main id="days"></main>
+
+      <p class="foot">新的一天句子會陸續加入本頁，跟著每日排程一起練。</p>
+    </div>
+
+    <script>
+      /* ============================================================
+         句子資料 —— 之後逐日往各語言的 days 陣列尾端追加一筆即可：
+         { day: 天數, date: "YYYY-MM-DD", scene: "場景標題",
+           sentences: [ { en: "原句", zh: "中文翻譯",
+                          g: "句型・語法說明（選塡）",
+                          hanja: "漢字標示（韓語選塡）",
+                          html: "帶振假名的顯示 HTML（日語選塡）",
+                          sec: "段落名（選塡，僅每段第一句塡，渲染時在該句
+                                卡片前插入全寬段落標題列）",
+                          spk: "說話者（選塡）：客戶／律師，顯示於中文行
+                                的小標籤" }, ... ] }
+         每句朗讀音檔放在 assets/audio/{prefix}{天數}s{句序}.mp3
+         （英語 prefix=d，如 d2s3.mp3；德語 de、日語 ja、韓語 ko、
+          西語 es、拉丁語 la、義大利語 it），頁面會自動對應；
+         尚無音檔的句子會改用裝置內建語音（依該語言）朗讀。
+         顯示方式：三組（日韓／英德／西義拉）合併呈現——以場景對齊配對，
+         同場景、同句序的各語言句子併成一張卡：卡片第一行先顯示中文
+         （取組內第一個語言的翻譯），下面再依組別順序放各語言原句。
+         顯示天數依配對順序從第 1 天重新編號；播放時各語言仍用自己
+         原本的天數對應音檔。英德組目前以英文第 2 天「接案入門」配
+         德文第 1 天「接案入門」為第 1 天；英文車禍、不動產兩天尚無
+         德文同場景句子，不進英德組，德文補上後會自動併入。
+         ============================================================ */
+      var LANGS = [
+        {
+          code: "en", tab: "英語", lname: "English", voice: "en-US", prefix: "d", sentLabel: "SENTENCE",
+          days: [
+            {
+              day: 1, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+                { en: "Please tell me exactly how the accident happened.", zh: "請您詳細告訴我事故是怎麼發生的。" },
+                { en: "Were you injured, and have you seen a doctor?", zh: "您有受傷嗎？已經就醫了嗎？" },
+                { en: "Do you have the police report and any photos from the scene?", zh: "您有警方紀錄和現場照片嗎？" },
+                { en: "The other party may face a charge of negligent injury.", zh: "對方可能面臨過失傷害的刑事責任。" },
+                { en: "We should first confirm the deadline for filing a criminal complaint.", zh: "我們要先確認提出刑事告訴的期限。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-25", scene: "接案入門",
+              sentences: [
+                { en: "Good morning, thank you for coming in. Please have a seat.", zh: "早安，謝謝您來，請坐。" },
+                { en: "Could you briefly tell me what legal issue you need help with today?", zh: "請您簡單告訴我，今天需要協助的法律問題是什麼？" },
+                { en: "When did this happen, and have you received any official notice?", zh: "這件事是什麼時候發生的？您有收到任何正式通知嗎？" },
+                { en: "Based on what you have told me, I can explain your options and the likely costs.", zh: "根據您剛才所說，我可以說明您可以選擇的做法，以及大概的費用。" },
+                { en: "The initial consultation is free, and we can schedule a follow-up meeting if you decide to proceed.", zh: "初次諮詢是免費的，若您決定繼續，我們可以再約下一次面談。" }
+              ]
+            },
+            {
+              day: 3, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+                { en: "Did you sign a purchase agreement for the apartment, and when did you sign it?", zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？" },
+                { en: "Did the seller disclose the water leakage before the sale?", zh: "賣方在出售前有揭露漏水問題嗎？" },
+                { en: "Please bring the contract, the payment records, and photos of the damage.", zh: "請帶契約、付款紀錄，以及損害的照片。" },
+                { en: "We may ask the seller to repair the damage or reduce the purchase price.", zh: "我們可以要求賣方修復損害，或減少買賣價金。" },
+                { en: "If the seller refuses, we can send a formal demand letter before filing a lawsuit.", zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+                { en: "Last March, a broker at the securities firm kept recommending this stock to me, saying the company was about to announce good news and that I could not lose money.",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "句型：kept recommending 是 keep＋動詞-ing，表「不斷推薦」；saying 引導的分詞子句補充對方說過的話；was about to（即將要）表迫近的未來。",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+                { en: "When did you buy the shares? How much did you invest in total, and how much have you lost so far?",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "句型：諮詢開場的三連問；how much have you lost so far 用現在完成式加 so far，問「到目前為止」累計的損失。",
+                    spk: "律師" },
+                { en: "I bought in batches from March to May and invested about three million Taiwan dollars in total. The share price has fallen by sixty percent, so my loss is around one million eight hundred thousand.",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "句型：in batches（分批）；from March to May（從三月到五月）；has fallen by＋百分比，by 引出變化的幅度。",
+                    spk: "客戶" },
+                { en: "We can first apply for an evaluation at the Financial Ombudsman Institution, which is free of charge. If that fails, we can file a civil lawsuit in court.",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "句型：apply for（申請）＋程序名；which is free of charge 是關係子句補充說明費用；If that fails（若不成）是簡潔的條件句開頭。",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+                { en: "Once the case reaches the court, the judge will usually arrange mediation first. Only if mediation fails will the court hold oral arguments and then give a judgment.",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "句型：Once＋子句（進入……之後）；Only if ... will ... 是 only if 置於句首時的倒裝句，語氣正式；give a judgment（下判決）。",
+                    spk: "律師" },
+                { en: "First, the contract side: under the brokerage agreement, the firm owes you the duty of care of a good administrator. Because its broker made an improper recommendation, the firm is liable for damages for non-performance.",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "句型：under the brokerage agreement（依經紀契約）；owes you the duty of care of a good administrator（對您負善良管理人注意義務）；is liable for damages for non-performance（負債務不履行之損害賠償責任）。",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+                { en: "Article 20, paragraph 1 of the Securities and Exchange Act provides that the trading of securities must not involve fraud or any conduct likely to mislead others. A promise of guaranteed profit is a classic example of such conduct.",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "句型：provides that（規定……）；must not involve（不得涉及）；likely to mislead others（足致他人誤信）是法定用語的對譯；a classic example of（典型的……例子）。",
+                    spk: "律師" },
+                { en: "Under paragraph 3 of the same article, a person who violates that rule must compensate a good-faith purchaser for the loss. Because you bought through a broker, paragraph 4 treats you as such a purchaser.",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "句型：Under paragraph 3 of the same article（依同條第三項）；must compensate A for B（就 B 對 A 負賠償責任）；treats you as such a purchaser（視您為這樣的取得人），as 引出視同的身分。",
+                    spk: "律師" },
+                { en: "In addition, the broker is the firm's employee, so under Article 188 of the Civil Code the firm is jointly liable with him. Article 11 of the Financial Consumer Protection Act also makes a financial institution liable when it breaches its suitability and disclosure duties and causes you loss.",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "句型：In addition（另外）開啟並列的請求基礎；jointly liable（連帶負責）是僱用人責任的固定說法；makes ... liable when it breaches ... and causes ...（在其違反……並造成……時使其負責）。",
+                    spk: "律師" },
+                { en: "We must prove three things: that the broker promised a guaranteed return, that you bought because you relied on that promise, and the amount of your loss. Please keep your account statements, call recordings, and all the messages from your broker.",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "句型：must prove three things 後接三個 that 子句並列，是列舉待證事項的標準句型；relied on that promise（信賴該承諾）；祈使句 Please keep ... 提醒保存證據。",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+                { en: "The other side must prove that it assessed suitability and fully explained the risks at the time, with records you confirmed. Under Articles 9 and 10 of the Financial Consumer Protection Act, those are the firm's legal duties in the first place.",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "句型：must prove that it assessed ... and fully explained ...，兩個過去式子句並列對方的待證事項；with records you confirmed（有經您確認的紀錄）；in the first place（本來就是）置句尾加強。",
+                    spk: "律師" },
+                { en: "I already noticed the loss in the middle of last year. Since I waited until now, is it too late to make a claim?",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "句型：already＋過去式（早就……了）；Since I waited until now（既然我拖到現在）原因子句；too late to make a claim 是 too ... to ...（太……而不能……）。",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+                { en: "Article 21 of the Securities and Exchange Act gives you two years from the day you learned of the cause for compensation, and five years at most from the trade. Article 197 of the Civil Code sets the same two years for tort claims, with a ten-year outer limit. You are still within the period, but do not wait any longer.",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "句型：gives you two years from the day ...（自……日起算給你二年）；at most（最長）；sets the same two years for ...（對……定相同的二年）；do not wait any longer 是否定祈使句。",
+                    spk: "律師" },
+                { en: "But note one exception: under Article 11 of the Financial Consumer Protection Act, the firm is not liable if it can prove that your loss was not caused by its failure in suitability assessment or disclosure.",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "句型：note one exception（注意一個例外）；is not liable if it can prove that ...（若能證明……即不負責任），if 子句加 prove that 子句，是但書條文的標準英譯結構。",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+                { en: "There are two more exceptions. Under the proviso to Article 188 of the Civil Code, the firm may escape liability if it proves it used due care in selecting and supervising the broker. Also, the court will usually deduct the part of the loss caused by the overall market decline.",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "句型：the proviso to Article 188（第188條的但書）；may escape liability if it proves ...（若證明……得免責）；deduct the part of the loss caused by ...（扣除由……造成的損失部分），caused by 是過去分詞片語。",
+                    spk: "律師" },
+                { en: "To sum up: your legal basis is clear and the claim is still in time. The key to winning is whether the evidence of the guaranteed-return promise is fully preserved.",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "句型：To sum up（總結來說）開啟結論；still in time（還在時效內）；The key to winning is whether ...（勝敗關鍵在於是否……），whether 引導間接問句作補語。",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+                { en: "My advice is this: apply for the evaluation first, and at the same time send a formal demand letter to negotiate a settlement. If they refuse to settle, we will sue before the limitation period expires.",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "句型：My advice is this: 冒號後接兩個祈使句給出行動方案；send a formal demand letter（寄發律師函）；before the limitation period expires（在時效屆滿前）是時間子句。",
+                    spk: "律師" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "de", tab: "德語", lname: "Deutsch", voice: "de-DE", prefix: "de", sentLabel: "SATZ",
+          days: [
+            {
+              day: 1, date: "2026-12-26", scene: "接案入門",
+              sentences: [
+                { en: "Guten Morgen, vielen Dank für Ihren Besuch. Bitte nehmen Sie Platz.",
+                  zh: "早安，非常感謝您的到訪。請坐。",
+                  g: "句型：vielen Dank für ＋受格（Akk.）表感謝的對象；Nehmen Sie Platz 是 Sie 命令式（動詞原形＋Sie），正式場合請人就座的固定說法。" },
+                { en: "Könnten Sie mir kurz erklären, bei welchem rechtlichen Problem Sie heute meine Hilfe benötigen?",
+                  zh: "請您簡單說明一下，您今天需要我協助的是哪一方面的法律問題？",
+                  g: "句型：Könnten Sie …? 是 können 的第二虛擬式，語氣委婉；子句 erklären, bei welchem … 中，介詞 bei 帶與格（Dat.），主動詞 benötigen 移到子句句尾。" },
+                { en: "Wann ist das passiert, und haben Sie schon eine behördliche Mitteilung erhalten?",
+                  zh: "這件事是什麼時候發生的？您已經收到官方的通知了嗎？",
+                  g: "句型：現在完成式 ist passiert 用 sein＋過去分詞（表變化類動詞）；疑問句動詞提前，Haben Sie … erhalten? 中過去分詞 erhalten 放句尾，與 haben 構成框形結構。" },
+                { en: "Auf der Grundlage Ihrer Schilderung kann ich Ihnen Ihre Möglichkeiten und die voraussichtlichen Kosten erklären.",
+                  zh: "根據您的說明，我可以向您說明您可以採取的做法，以及預估的費用。",
+                  g: "句型：情態動詞 kann 位於第二位、不定式 erklären 置於句尾（動詞框形）；Ihrer Schilderung 是所有格（Gen.），Ihnen 是與格代名詞「向您」。" },
+                { en: "Die Erstberatung ist kostenlos, und wenn Sie mich beauftragen möchten, können wir einen weiteren Termin vereinbaren.",
+                  zh: "初次諮詢是免費的；如果您想委任我，我們可以再約一個時間面談。",
+                  g: "句型：條件子句 wenn … möchten 中動詞移到句尾；主句 wir können … vereinbaren 中情態動詞在第二位、不定式在句尾；beauftragen＋受格 mich 表「委任某人」。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+                { en: "Im März letzten Jahres hat mir ein Kundenbetreuer der Wertpapierfirma immer wieder diese Aktie empfohlen und gesagt, das Unternehmen werde gleich gute Nachrichten veröffentlichen und ich könne gar kein Geld verlieren.",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "句型：hat ... empfohlen 是現在完成式，過去分詞置於句尾；werde ... veröffentlichen 是第一虛擬式，用於間接引述對方的說法；gar kein（完全不）加強否定。",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+                { en: "Wann haben Sie die Aktien gekauft? Wie viel haben Sie insgesamt investiert, und wie hoch ist Ihr Verlust inzwischen?",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "句型：haben Sie ... gekauft 是現在完成式的疑問句，助動詞提前；wie hoch ist ...? 是問程度、金額的固定問法；inzwischen（到目前為止）。",
+                    spk: "律師" },
+                { en: "Ich habe von März bis Mai in mehreren Tranchen gekauft und insgesamt etwa drei Millionen Taiwan-Dollar investiert. Der Kurs ist um sechzig Prozent gefallen, mein Verlust liegt bei etwa einer Million achthunderttausend.",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "句型：von ... bis ...（從……到……）；in Tranchen（分批）；ist um ... gefallen 用 sein 完成式加 um 引出跌幅；liegt bei（金額落在……）。",
+                    spk: "客戶" },
+                { en: "Wir können zunächst eine Bewertung bei der Schlichtungsstelle für Finanzverbraucherstreitigkeiten beantragen; dieses Verfahren ist kostenlos. Scheitert es, reichen wir eine Zivilklage beim Gericht ein.",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "句型：beantragen（申請）＋受格；zunächst（首先）；Scheitert es 是省略 wenn 的條件句，動詞置於句首，語氣正式；Klage einreichen（提起訴訟）是固定搭配。",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+                { en: "Nach Einreichung der Klage ordnet das Gericht in der Regel zunächst eine Mediation an. Erst wenn die Mediation scheitert, findet die mündliche Verhandlung statt, und am Ende entscheidet der Richter durch Urteil.",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "句型：nach＋與格（在……之後）；anordnen（命令安排）是可分動詞，詞尾 an 回到句尾；erst wenn（要到……才）表先後條件；stattfinden（舉行）。",
+                    spk: "律師" },
+                { en: "Zunächst die vertragliche Seite: Aus dem Vermittlungsvertrag schuldet Ihnen die Firma die Sorgfalt eines ordentlichen Verwalters. Wegen der unsachgemäßen Empfehlung ihres Betreuers haftet die Firma auf Schadensersatz wegen Nichterfüllung.",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "句型：aus dem Vertrag schulden（依契約負有……義務）；die Sorgfalt eines ordentlichen Verwalters（善良管理人之注意）；haften auf Schadensersatz wegen ...（因……負損害賠償責任）；wegen＋所有格引出原因。",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+                { en: "Nach Artikel 20 Absatz 1 des Wertpapierhandelsgesetzes darf der Handel mit Wertpapieren nicht mit Täuschung oder sonstigem irreführenden Verhalten verbunden sein. Die Zusage eines garantierten Gewinns ist ein typischer Fall solchen Verhaltens.",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "句型：nach Artikel ...（依第……條）；darf nicht ... sein（不得……）表禁止；irreführendes Verhalten（足致誤信的行為）；die Zusage eines garantierten Gewinns（保證獲利的承諾），所有格鏈。",
+                    spk: "律師" },
+                { en: "Nach Absatz 3 desselben Artikels muss der Verletzer einem gutgläubigen Erwerber den entstandenen Schaden ersetzen. Da Sie über einen Makler gekauft haben, gelten Sie nach Absatz 4 ebenfalls als Erwerber.",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "句型：nach Absatz 3 desselben Artikels（依同條第三項），所有格 desselben；einen Schaden ersetzen（賠償損害）；gelten als（被視為）＋主格，表法律上的視同。",
+                    spk: "律師" },
+                { en: "Außerdem ist der Betreuer Arbeitnehmer der Firma; nach Artikel 188 des Zivilgesetzbuchs haftet die Firma gesamtschuldnerisch mit ihm. Auch Artikel 11 des Gesetzes zum Schutz der Finanzverbraucher macht ein Finanzinstitut haftbar, wenn es seine Eignungs- und Aufklärungspflichten verletzt und Ihnen dadurch ein Schaden entsteht.",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "句型：außerdem（另外）；gesamtschuldnerisch haften（負連帶責任）；wenn es ... verletzt und ... entsteht 是條件子句並列兩個要件；dadurch（因此）指因果。",
+                    spk: "律師" },
+                { en: "Wir müssen drei Dinge beweisen: dass der Betreuer einen Gewinn garantiert hat, dass Sie im Vertrauen auf diese Zusage gekauft haben, und die Höhe Ihres Schadens. Bitte bewahren Sie Ihre Kontoauszüge, die Aufzeichnungen der Telefonate und alle Nachrichten des Betreuers gut auf.",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "句型：müssen ... beweisen, dass ... 子句動詞置尾，是德語列舉待證事項的標準結構；im Vertrauen auf（基於信賴）；bewahren Sie ... auf 是可分動詞的命令式。",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+                { en: "Die Gegenseite muss beweisen, dass sie damals die Eignung geprüft und die Risiken vollständig erklärt hat und dass es von Ihnen bestätigte Aufzeichnungen gibt. Nach den Artikeln 9 und 10 des Gesetzes zum Schutz der Finanzverbraucher sind das ohnehin gesetzliche Pflichten der Firma.",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "句型：muss beweisen, dass ... 子句並列對方待證事項；damals（當時）點出時間點；ohnehin（本來就）加強語氣；gesetzliche Pflichten（法定義務）。",
+                    spk: "律師" },
+                { en: "Ich habe den Verlust schon Mitte letzten Jahres bemerkt. Ist es jetzt, nach so langer Zeit, nicht zu spät, um noch Ansprüche geltend zu machen?",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "句型：schon Mitte letzten Jahres（去年年中就已經）強調時間早；zu spät, um ... zu ...（太晚而無法……）是 um zu 不定式句；Ansprüche geltend machen（主張請求）是法律固定搭配。",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+                { en: "Artikel 21 des Wertpapierhandelsgesetzes gibt Ihnen zwei Jahre ab dem Zeitpunkt, in dem Sie vom Entschädigungsgrund erfahren haben, und höchstens fünf Jahre ab dem Kauf. Artikel 197 des Zivilgesetzbuchs sieht für Deliktsansprüche ebenfalls zwei Jahre und eine äußerste Frist von zehn Jahren vor. Sie sind noch innerhalb der Frist, aber warten Sie nicht länger.",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "句型：gibt Ihnen zwei Jahre ab ...（自……起給你二年）；in dem Sie ... erfahren haben 是關係子句，動詞置尾；eine äußerste Frist（最長期限）；innerhalb der Frist（在期間內）。",
+                    spk: "律師" },
+                { en: "Beachten Sie aber eine Ausnahme: Nach Artikel 11 des Gesetzes zum Schutz der Finanzverbraucher haftet die Firma nicht, wenn sie beweisen kann, dass Ihr Verlust nicht durch ihre Verletzung der Eignungs- oder Aufklärungspflicht verursacht wurde.",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "句型：beachten Sie（請注意）命令式開啟提醒；haftet nicht, wenn sie beweisen kann, dass ...（若能證明……即不負責）；verursacht wurde 是受動完成式，置於 dass 子句句尾。",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+                { en: "Es gibt zwei weitere Ausnahmen: Nach dem Vorbehalt in Artikel 188 des Zivilgesetzbuchs kann sich die Firma entlasten, wenn sie nachweist, dass sie bei Auswahl und Überwachung des Betreuers die gebotene Sorgfalt beachtet hat. Außerdem zieht das Gericht in der Regel den Teil des Verlusts ab, der auf den allgemeinen Marktrückgang zurückgeht.",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "句型：es gibt（有、存在）；sich entlasten（使自己免責）是反身動詞；nachweisen, dass ...（證明……）；einen Teil abziehen（扣除一部分）；der auf ... zurückgeht 關係子句（歸因於……）。",
+                    spk: "律師" },
+                { en: "Zusammengefasst: Ihre Anspruchsgrundlage ist klar und die Frist läuft noch. Entscheidend ist, ob die Beweise für die Gewinnzusage vollständig erhalten sind.",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "句型：zusammengefasst（總結來說）是分詞作狀語的開頭；entscheidend ist, ob ...（關鍵在於是否……），ob 引導間接問句；erhalten sind（被保存下來）狀態受動。",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+                { en: "Mein Rat: Beantragen Sie zuerst die Bewertung und schicken Sie gleichzeitig ein formelles Aufforderungsschreiben, um einen Vergleich zu verhandeln. Kommt keine Einigung zustande, klagen wir vor Ablauf der Frist.",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "句型：Mein Rat: 冒號後接命令式給出方案；um ... zu verhandeln（為了談判……）目的不定式；kommt keine Einigung zustande（若談不成）是省略 wenn 的條件句；vor Ablauf der Frist（在期限屆滿前）。",
+                    spk: "律師" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "ja", tab: "日語", lname: "日本語", voice: "ja-JP", prefix: "ja", sentLabel: "文",
+          days: [
+            {
+              day: 1, date: "2026-12-26", scene: "接案入門",
+              sentences: [
+                { en: "おはようございます。ご来所いただき、ありがとうございます。どうぞお掛けください。",
+                  html: "おはようございます。ご<ruby>来所<rt>らいしょ</rt></ruby>いただき、ありがとうございます。どうぞお<ruby>掛<rt>か</rt></ruby>けください。",
+                  zh: "早安，感謝您來到事務所。請坐。",
+                  g: "句型：ご来所いただき 是「來所する」的謙讓表現（ご〜いただく）；お掛けください 是「請坐」的敬語說法（お＋動詞連用形＋ください）。" },
+                { en: "本日ご相談になりたい法律問題について、簡単に教えていただけますか。",
+                  html: "<ruby>本日<rt>ほんじつ</rt></ruby>ご<ruby>相談<rt>そうだん</rt></ruby>になりたい<ruby>法律問題<rt>ほうりつもんだい</rt></ruby>について、<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>教<rt>おし</rt></ruby>えていただけますか。",
+                  zh: "請您簡單告訴我，今天想諮詢的法律問題是什麼？",
+                  g: "句型：〜について（關於……）接在名詞之後；教えていただけますか 是「教える」的可能形加いただけますか，表委婉請求「可以請您告訴我嗎」。" },
+                { en: "それはいつ起きたことですか。公式な通知は届いていますか。",
+                  html: "それはいつ<ruby>起<rt>お</rt></ruby>きたことですか。<ruby>公式<rt>こうしき</rt></ruby>な<ruby>通知<rt>つうち</rt></ruby>は<ruby>届<rt>とど</rt></ruby>いていますか。",
+                  zh: "這件事是什麼時候發生的？有收到正式的通知嗎？",
+                  g: "句型：〜たことですか 把過去事件名詞化來提問；届いていますか 用「〜ています」表結果存續（通知是否已送達的狀態）。" },
+                { en: "お話しいただいた内容をもとに、選択肢とおおよその費用をご説明いたします。",
+                  html: "お<ruby>話<rt>はな</rt></ruby>しいただいた<ruby>内容<rt>ないよう</rt></ruby>をもとに、<ruby>選択肢<rt>せんたくし</rt></ruby>とおおよその<ruby>費用<rt>ひよう</rt></ruby>をご<ruby>説明<rt>せつめい</rt></ruby>いたします。",
+                  zh: "根據您剛才所說的內容，我來向您說明可選擇的做法和大約的費用。",
+                  g: "句型：〜をもとに（以……為根據）；ご説明いたします 是「説明する」的謙讓語（ご〜いたします），律師對當事人說話時的標準敬語。" },
+                { en: "初回のご相談は無料です。ご依頼いただける場合は、次回のお打ち合わせの日程を決めましょう。",
+                  html: "<ruby>初回<rt>しょかい</rt></ruby>のご<ruby>相談<rt>そうだん</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>です。ご<ruby>依頼<rt>いらい</rt></ruby>いただける<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>次回<rt>じかい</rt></ruby>のお<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせの<ruby>日程<rt>にってい</rt></ruby>を<ruby>決<rt>き</rt></ruby>めましょう。",
+                  zh: "初次諮詢是免費的。如果您決定委任，我們再來定下一次面談的時間。",
+                  g: "句型：ご依頼いただける場合は 是可能形加場合は（如果承蒙您委任的話）；決めましょう 是意量形（〜ましょう），表「我們來……吧」的提議。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+                { en: "昨年の三月、証券会社の営業担当者がこの株を何度も勧めてきました。会社からまもなく好材料が発表され、絶対に損はしないと言われました。",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "句型：〜てきました（勧めてきました）表動作持續到現在；と言われました 是受身形，轉述「被（對方）告知」；まもなく（即將）是書面感較強的時間副詞。",
+                    html: "<ruby>昨年<rt>さくねん</rt></ruby>の<ruby>三月<rt>さんがつ</rt></ruby>、<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>の<ruby>営業担当者<rt>えいぎょうたんとうしゃ</rt></ruby>がこの<ruby>株<rt>かぶ</rt></ruby>を<ruby>何度<rt>なんど</rt></ruby>も<ruby>勧<rt>すす</rt></ruby>めてきました。<ruby>会社<rt>かいしゃ</rt></ruby>からまもなく<ruby>好材料<rt>こうざいりょう</rt></ruby>が<ruby>発表<rt>はっぴょう</rt></ruby>され、<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>損<rt>そん</rt></ruby>はしないと<ruby>言<rt>い</rt></ruby>われました。",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+                { en: "いつ株を買いましたか。合計でいくら投資しましたか。そして、今の損失はおよそいくらですか。",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "句型：〜ましたか 是丁寧體過去疑問；合計で（總共）置於金額之前；およそ（大約）修飾いくら，諮詢時問概數的常用組合。",
+                    html: "いつ<ruby>株<rt>かぶ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いましたか。<ruby>合計<rt>ごうけい</rt></ruby>でいくら<ruby>投資<rt>とうし</rt></ruby>しましたか。そして、<ruby>今<rt>いま</rt></ruby>の<ruby>損失<rt>そんしつ</rt></ruby>はおよそいくらですか。",
+                    spk: "律師" },
+                { en: "三月から五月にかけて分けて買い入れ、合計で約三百万台湾ドルを投資しました。今は株価が六割下落し、損失は約百八十万台湾ドルです。",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "句型：〜から〜にかけて（從……到……的一段期間）；分けて買い入れ（分批買入）；六割 是日語的比例說法（六成）；約＋數字表概數。",
+                    html: "<ruby>三月<rt>さんがつ</rt></ruby>から<ruby>五月<rt>ごがつ</rt></ruby>にかけて<ruby>分<rt>わ</rt></ruby>けて<ruby>買<rt>か</rt></ruby>い<ruby>入<rt>い</rt></ruby>れ、<ruby>合計<rt>ごうけい</rt></ruby>で<ruby>約<rt>やく</rt></ruby><ruby>三百万台湾<rt>さんびゃくまんたいわん</rt></ruby>ドルを<ruby>投資<rt>とうし</rt></ruby>しました。<ruby>今<rt>いま</rt></ruby>は<ruby>株価<rt>かぶか</rt></ruby>が<ruby>六割<rt>ろくわり</rt></ruby><ruby>下落<rt>げらく</rt></ruby>し、<ruby>損失<rt>そんしつ</rt></ruby>は<ruby>約百八十万台湾<rt>やくひゃくはちじゅうまんたいわん</rt></ruby>ドルです。",
+                    spk: "客戶" },
+                { en: "まず金融消費評議センターに評議を申し立てることができます。この手続は無料です。評議で解決しなければ、裁判所に民事訴訟を提起します。",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "句型：〜を申し立てることができます（可以申請……）；解決しなければ 是「解決する」的否定條件形（なければ＝不……的話）；訴訟を提起します 是法律場合的固定說法。",
+                    html: "まず<ruby>金融消費評議<rt>きんゆうしょうひひょうぎ</rt></ruby>センターに<ruby>評議<rt>ひょうぎ</rt></ruby>を<ruby>申<rt>もう</rt></ruby>し<ruby>立<rt>た</rt></ruby>てることができます。この<ruby>手続<rt>てつづき</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>です。<ruby>評議<rt>ひょうぎ</rt></ruby>で<ruby>解決<rt>かいけつ</rt></ruby>しなければ、<ruby>裁判所<rt>さいばんしょ</rt></ruby>に<ruby>民事訴訟<rt>みんじそしょう</rt></ruby>を<ruby>提起<rt>ていき</rt></ruby>します。",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+                { en: "裁判所の手続に入ると、通常はまず調停が行われます。調停が成立しない場合に限り、口頭弁論が行われ、最後に裁判官が判決を言い渡します。",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "句型：〜に入ると（一旦進入……就）表程序轉換；行われます 是受身丁寧形；〜しない場合に限り（只有在不……的情況下才）是法律文常見的限定表現；言い渡します（宣判）。",
+                    html: "<ruby>裁判所<rt>さいばんしょ</rt></ruby>の<ruby>手続<rt>てつづき</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ると、<ruby>通常<rt>つうじょう</rt></ruby>はまず<ruby>調停<rt>ちょうてい</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われます。<ruby>調停<rt>ちょうてい</rt></ruby>が<ruby>成立<rt>せいりつ</rt></ruby>しない<ruby>場合<rt>ばあい</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>り、<ruby>口頭弁論<rt>こうとうべんろん</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われ、<ruby>最後<rt>さいご</rt></ruby>に<ruby>裁判官<rt>さいばんかん</rt></ruby>が<ruby>判決<rt>はんけつ</rt></ruby>を<ruby>言<rt>い</rt></ruby>い<ruby>渡<rt>わた</rt></ruby>します。",
+                    spk: "律師" },
+                { en: "まず契約の面から見ます。証券会社は仲介契約に基づき、善良な管理者の注意義務を負っています。営業担当者の不適切な勧誘があったため、証券会社は債務不履行による損害賠償責任を負います。",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "句型：〜に基づき（依據……）；善良な管理者の注意義務 是民法概念的日譯固定說法；〜があったため（因為發生了……）引出原因；責任を負います（負責任）。",
+                    html: "まず<ruby>契約<rt>けいやく</rt></ruby>の<ruby>面<rt>めん</rt></ruby>から<ruby>見<rt>み</rt></ruby>ます。<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>は<ruby>仲介契約<rt>ちゅうかいけいやく</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づき、<ruby>善良<rt>ぜんりょう</rt></ruby>な<ruby>管理者<rt>かんりしゃ</rt></ruby>の<ruby>注意義務<rt>ちゅういぎむ</rt></ruby>を<ruby>負<rt>お</rt></ruby>っています。<ruby>営業担当者<rt>えいぎょうたんとうしゃ</rt></ruby>の<ruby>不適切<rt>ふてきせつ</rt></ruby>な<ruby>勧誘<rt>かんゆう</rt></ruby>があったため、<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>は<ruby>債務不履行<rt>さいむふりこう</rt></ruby>による<ruby>損害賠償責任<rt>そんがいばいしょうせきにん</rt></ruby>を<ruby>負<rt>お</rt></ruby>います。",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+                { en: "証券交易法第二十条第一項は、有価証券の売買について、虚偽、詐欺その他他人を誤信させる行為をしてはならないと定めています。利益を保証することは、その典型です。",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "句型：〜をしてはならない（不得做……）是法條禁止句式；他人を誤信させる 是使役形（使他人誤信）；と定めています（規定……）用於引用法條。",
+                    html: "<ruby>証券交易法<rt>しょうけんこうえきほう</rt></ruby><ruby>第二十条第一項<rt>だいにじゅうじょうだいいっこう</rt></ruby>は、<ruby>有価証券<rt>ゆうかしょうけん</rt></ruby>の<ruby>売買<rt>ばいばい</rt></ruby>について、<ruby>虚偽<rt>きょぎ</rt></ruby>、<ruby>詐欺<rt>さぎ</rt></ruby>その他<ruby>他人<rt>たにん</rt></ruby>を<ruby>誤信<rt>ごしん</rt></ruby>させる<ruby>行為<rt>こうい</rt></ruby>をしてはならないと<ruby>定<rt>さだ</rt></ruby>めています。<ruby>利益<rt>りえき</rt></ruby>を<ruby>保証<rt>ほしょう</rt></ruby>することは、その<ruby>典型<rt>てんけい</rt></ruby>です。",
+                    spk: "律師" },
+                { en: "同条第三項により、違反した者は善意の取得者が受けた損害を賠償しなければなりません。あなたは証券仲介業者を通じて買ったので、同条第四項により取得者とみなされます。",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "句型：〜により（依……）；賠償しなければなりません（必須賠償）；〜を通じて（透過……）；とみなされます 是受身形「被視為」，法律視同規定的固定譯法。",
+                    html: "<ruby>同条第三項<rt>どうじょうだいさんこう</rt></ruby>により、<ruby>違反<rt>いはん</rt></ruby>した<ruby>者<rt>もの</rt></ruby>は<ruby>善意<rt>ぜんい</rt></ruby>の<ruby>取得者<rt>しゅとくしゃ</rt></ruby>が<ruby>受<rt>う</rt></ruby>けた<ruby>損害<rt>そんがい</rt></ruby>を<ruby>賠償<rt>ばいしょう</rt></ruby>しなければなりません。あなたは<ruby>証券仲介業者<rt>しょうけんちゅうかいぎょうしゃ</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて<ruby>買<rt>か</rt></ruby>ったので、<ruby>同条第四項<rt>どうじょうだいよんこう</rt></ruby>により<ruby>取得者<rt>しゅとくしゃ</rt></ruby>とみなされます。",
+                    spk: "律師" },
+                { en: "また、営業担当者は証券会社の被用者ですから、民法第百八十八条により、証券会社は彼と連帯して賠償責任を負います。金融消費者保護法第十一条も、適合性と説明の義務に違反して損害を与えた金融機関の賠償責任を定めています。",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "句型：被用者（受僱人）是日本民法用語；〜と連帯して（與……連帶地）；義務に違反して損害を与えた 是連用修飾，把違反與致害串成一個要件。",
+                    html: "また、<ruby>営業担当者<rt>えいぎょうたんとうしゃ</rt></ruby>は<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>の<ruby>被用者<rt>ひようしゃ</rt></ruby>ですから、<ruby>民法第百八十八条<rt>みんぽうだいひゃくはちじゅうはちじょう</rt></ruby>により、<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>は<ruby>彼<rt>かれ</rt></ruby>と<ruby>連帯<rt>れんたい</rt></ruby>して<ruby>賠償責任<rt>ばいしょうせきにん</rt></ruby>を<ruby>負<rt>お</rt></ruby>います。<ruby>金融消費者保護法第十一条<rt>きんゆうしょうひしゃほごほうだいじゅういちじょう</rt></ruby>も、<ruby>適合性<rt>てきごうせい</rt></ruby>と<ruby>説明<rt>せつめい</rt></ruby>の<ruby>義務<rt>ぎむ</rt></ruby>に<ruby>違反<rt>いはん</rt></ruby>して<ruby>損害<rt>そんがい</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えた<ruby>金融機関<rt>きんゆうきかん</rt></ruby>の<ruby>賠償責任<rt>ばいしょうせきにん</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めています。",
+                    spk: "律師" },
+                { en: "私たちが証明すべきことは三つです。営業担当者が利益を保証したこと、あなたがその言葉を信じて買ったこと、そして実際の損失額です。取引明細、通話の録音、担当者からのメッセージをすべて保存してください。",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "句型：証明すべきこと（應證明的事項）＋こと 名詞化列舉三項；信じて買った（信賴而買進）用て形連接因果；保存してください 是保存證據的委婉命令。",
+                    html: "<ruby>私<rt>わたし</rt></ruby>たちが<ruby>証明<rt>しょうめい</rt></ruby>すべきことは<ruby>三<rt>みっ</rt></ruby>つです。<ruby>営業担当者<rt>えいぎょうたんとうしゃ</rt></ruby>が<ruby>利益<rt>りえき</rt></ruby>を<ruby>保証<rt>ほしょう</rt></ruby>したこと、あなたがその<ruby>言葉<rt>ことば</rt></ruby>を<ruby>信<rt>しん</rt></ruby>じて<ruby>買<rt>か</rt></ruby>ったこと、そして<ruby>実際<rt>じっさい</rt></ruby>の<ruby>損失額<rt>そんしつがく</rt></ruby>です。<ruby>取引明細<rt>とりひきめいさい</rt></ruby>、<ruby>通話<rt>つうわ</rt></ruby>の<ruby>録音<rt>ろくおん</rt></ruby>、<ruby>担当者<rt>たんとうしゃ</rt></ruby>からのメッセージをすべて<ruby>保存<rt>ほぞん</rt></ruby>してください。",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+                { en: "相手方が証明すべきことは、当時、適合性の評価を行い、リスクを十分に説明し、あなたが確認した記録があることです。金融消費者保護法第九条と第十条により、これらはもともと証券会社の法的義務です。",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "句型：相手方が証明すべきことは（對方應證明的是）＋長修飾句＋ことです；行い、説明し、〜があること 用連用形串連三項；もともと（本來就）加強語氣。",
+                    html: "<ruby>相手方<rt>あいてがた</rt></ruby>が<ruby>証明<rt>しょうめい</rt></ruby>すべきことは、<ruby>当時<rt>とうじ</rt></ruby>、<ruby>適合性<rt>てきごうせい</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い、リスクを<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>し、あなたが<ruby>確認<rt>かくにん</rt></ruby>した<ruby>記録<rt>きろく</rt></ruby>があることです。<ruby>金融消費者保護法第九条<rt>きんゆうしょうひしゃほごほうだいきゅうじょう</rt></ruby>と<ruby>第十条<rt>だいじゅうじょう</rt></ruby>により、これらはもともと<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>の<ruby>法的義務<rt>ほうてきぎむ</rt></ruby>です。",
+                    spk: "律師" },
+                { en: "昨年の半ばには損失に気づいていました。今まで放っておいたのですが、もう請求できないほど遅くはないですか。",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "句型：〜に気づいていました（早就注意到……，存續狀態）；放っておいた（擱置著不管）；〜ほど遅くはないですか 用否定疑問委婉確認「不會太晚吧」。",
+                    html: "<ruby>昨年<rt>さくねん</rt></ruby>の<ruby>半<rt>なか</rt></ruby>ばには<ruby>損失<rt>そんしつ</rt></ruby>に<ruby>気<rt>き</rt></ruby>づいていました。<ruby>今<rt>いま</rt></ruby>まで<ruby>放<rt>ほ</rt></ruby>っておいたのですが、もう<ruby>請求<rt>せいきゅう</rt></ruby>できないほど<ruby>遅<rt>おそ</rt></ruby>くはないですか。",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+                { en: "証券交易法第二十一条により、この種の損害賠償請求権は、賠償を受ける原因を知った時から二年、売買の時から最長五年で消滅します。民法第百九十七条も、不法行為の請求権について知った時から二年、最長十年と定めています。まだ期間内ですが、これ以上待たないでください。",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "句型：〜を知った時から二年（自知悉時起二年）；最長五年で消滅します（最長五年即消滅），で 表期限的終點；待たないでください 是溫和的否定請求。",
+                    html: "<ruby>証券交易法第二十一条<rt>しょうけんこうえきほうだいにじゅういちじょう</rt></ruby>により、この<ruby>種<rt>しゅ</rt></ruby>の<ruby>損害賠償請求権<rt>そんがいばいしょうせいきゅうけん</rt></ruby>は、<ruby>賠償<rt>ばいしょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>ける<ruby>原因<rt>げんいん</rt></ruby>を<ruby>知<rt>し</rt></ruby>った<ruby>時<rt>とき</rt></ruby>から<ruby>二年<rt>にねん</rt></ruby>、<ruby>売買<rt>ばいばい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>から<ruby>最長五年<rt>さいちょうごねん</rt></ruby>で<ruby>消滅<rt>しょうめつ</rt></ruby>します。<ruby>民法第百九十七条<rt>みんぽうだいひゃくきゅうじゅうななじょう</rt></ruby>も、<ruby>不法行為<rt>ふほうこうい</rt></ruby>の<ruby>請求権<rt>せいきゅうけん</rt></ruby>について<ruby>知<rt>し</rt></ruby>った<ruby>時<rt>とき</rt></ruby>から<ruby>二年<rt>にねん</rt></ruby>、<ruby>最長十年<rt>さいちょうじゅうねん</rt></ruby>と<ruby>定<rt>さだ</rt></ruby>めています。まだ<ruby>期間内<rt>きかんない</rt></ruby>ですが、これ<ruby>以上待<rt>いじょうま</rt></ruby>たないでください。",
+                    spk: "律師" },
+                { en: "ただし、但書に注意してください。金融消費者保護法第十一条は、証券会社が、損害は適合性や説明義務の不履行によるものではないと証明できれば、賠償責任を負わないと定めています。",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "句型：ただし（但是）開啟但書提醒；〜によるものではない（並非由……所造成）；証明できれば 是可能形加條件形（若能證明）；責任を負わない（不負責任）。",
+                    html: "ただし、<ruby>但書<rt>ただしがき</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>してください。<ruby>金融消費者保護法第十一条<rt>きんゆうしょうひしゃほごほうだいじゅういちじょう</rt></ruby>は、<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>が、<ruby>損害<rt>そんがい</rt></ruby>は<ruby>適合性<rt>てきごうせい</rt></ruby>や<ruby>説明義務<rt>せつめいぎむ</rt></ruby>の<ruby>不履行<rt>ふりこう</rt></ruby>によるものではないと<ruby>証明<rt>しょうめい</rt></ruby>できれば、<ruby>賠償責任<rt>ばいしょうせきにん</rt></ruby>を<ruby>負<rt>お</rt></ruby>わないと<ruby>定<rt>さだ</rt></ruby>めています。",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+                { en: "例外はもう二つあります。民法第百八十八条の但書により、証券会社が選任と監督について相当の注意をしたことを証明できれば、免責されます。また、市場全体の下落による損失部分は、裁判所が通常差し引きます。",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "句型：但書により（依但書）；証明できれば（若能證明）可能形加條件；免責されます 受身形表「被免除責任」；差し引きます（扣除）是損害計算的常用動詞。",
+                    html: "<ruby>例外<rt>れいがい</rt></ruby>はもう<ruby>二<rt>ふた</rt></ruby>つあります。<ruby>民法第百八十八条<rt>みんぽうだいひゃくはちじゅうはちじょう</rt></ruby>の<ruby>但書<rt>ただしがき</rt></ruby>により、<ruby>証券会社<rt>しょうけんがいしゃ</rt></ruby>が<ruby>選任<rt>せんにん</rt></ruby>と<ruby>監督<rt>かんとく</rt></ruby>について<ruby>相当<rt>そうとう</rt></ruby>の<ruby>注意<rt>ちゅうい</rt></ruby>をしたことを<ruby>証明<rt>しょうめい</rt></ruby>できれば、<ruby>免責<rt>めんせき</rt></ruby>されます。また、<ruby>市場全体<rt>しじょうぜんたい</rt></ruby>の<ruby>下落<rt>げらく</rt></ruby>による<ruby>損失部分<rt>そんしつぶぶん</rt></ruby>は、<ruby>裁判所<rt>さいばんしょ</rt></ruby>が<ruby>通常差<rt>つうじょうさ</rt></ruby>し<ruby>引<rt>ひ</rt></ruby>きます。",
+                    spk: "律師" },
+                { en: "まとめますと、請求の法的根拠は明確で、時効にもまだ間に合います。成否の鍵は、利益保証の証拠が完全に保存されているかどうかです。",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "句型：まとめますと（總結來說）是諮詢收尾的固定開頭；間に合います（來得及）；〜かどうかです（在於是否……）把間接疑問作結論。",
+                    html: "まとめますと、<ruby>請求<rt>せいきゅう</rt></ruby>の<ruby>法的根拠<rt>ほうてきこんきょ</rt></ruby>は<ruby>明確<rt>めいかく</rt></ruby>で、<ruby>時効<rt>じこう</rt></ruby>にもまだ<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>います。<ruby>成否<rt>せいひ</rt></ruby>の<ruby>鍵<rt>かぎ</rt></ruby>は、<ruby>利益保証<rt>りえきほしょう</rt></ruby>の<ruby>証拠<rt>しょうこ</rt></ruby>が<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>保存<rt>ほぞん</rt></ruby>されているかどうかです。",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+                { en: "私の提案はこうです。まず評議を申し立て、同時に弁護士名義の正式な請求書を送って和解を交渉します。合意できなければ、時効が満了する前に提訴しましょう。",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "句型：私の提案はこうです（我的建議是這樣）開啟方案；申し立て、送って 用て形串連並行步驟；合意できなければ（若無法合意）；〜する前に（在……之前）＋提訴しましょう（我們來起訴吧）。",
+                    html: "<ruby>私<rt>わたし</rt></ruby>の<ruby>提案<rt>ていあん</rt></ruby>はこうです。まず<ruby>評議<rt>ひょうぎ</rt></ruby>を<ruby>申<rt>もう</rt></ruby>し<ruby>立<rt>た</rt></ruby>て、<ruby>同時<rt>どうじ</rt></ruby>に<ruby>弁護士名義<rt>べんごしめいぎ</rt></ruby>の<ruby>正式<rt>せいしき</rt></ruby>な<ruby>請求書<rt>せいきゅうしょ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>って<ruby>和解<rt>わかい</rt></ruby>を<ruby>交渉<rt>こうしょう</rt></ruby>します。<ruby>合意<rt>ごうい</rt></ruby>できなければ、<ruby>時効<rt>じこう</rt></ruby>が<ruby>満了<rt>まんりょう</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>提訴<rt>ていそ</rt></ruby>しましょう。",
+                    spk: "律師" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "ko", tab: "韓語", lname: "한국어", voice: "ko-KR", prefix: "ko", sentLabel: "문장",
+          days: [
+            {
+              day: 1, date: "2026-12-26", scene: "接案入門",
+              sentences: [
+                { en: "안녕하세요, 와 주셔서 감사합니다. 자리에 앉으세요.",
+                  zh: "您好，謝謝您前來。請坐。",
+                  hanja: "감사（感謝）",
+                  g: "句型：-아/어 주셔서 감사합니다（謝謝您為我……，주다 的敬語 주시다）；앉으세요 是 앉다 加主體敬語 -시- 的請託命令形。" },
+                { en: "오늘 도움이 필요하신 법률 문제를 간단히 말씀해 주시겠습니까?",
+                  zh: "請您簡單告訴我，今天需要協助的法律問題是什麼？",
+                  hanja: "법률（法律）・문제（問題）・간단（簡單）",
+                  g: "句型：-아/어 주시겠습니까?（주시다 敬語＋-겠-）是正式場合委婉請求對方做某事的說法；필요하신 是 필요하다 加主體敬語 -시-。" },
+                { en: "그 일은 언제 일어났습니까? 공식적인 통지를 받으신 적이 있습니까?",
+                  zh: "那件事是什麼時候發生的？您有收到過正式的通知嗎？",
+                  hanja: "공식적（公式的）・통지（通知）",
+                  g: "句型：-았/었습니까? 是正式體（합쇼체）過去式疑問結尾；받으신 적이 있습니까 用「-(으)신 적이 있다」表經驗「曾經……過」。" },
+                { en: "말씀해 주신 내용을 바탕으로 선택하실 수 있는 방안과 예상 비용을 설명해 드리겠습니다.",
+                  zh: "根據您所說的內容，我來向您說明您可以選擇的方案與預估費用。",
+                  hanja: "내용（內容）・방안（方案）・예상（豫想）・비용（費用）・설명（說明）",
+                  g: "句型：-을/를 바탕으로（以……為基礎）；설명해 드리겠습니다 中 드리다 是 주다 的謙讓語，表「我將為您……」；선택하실 수 있는 是敬語加可能表現「您可以選擇的」。" },
+                { en: "첫 상담은 무료입니다. 의뢰하시기로 하시면 다음 상담 일정을 잡겠습니다.",
+                  zh: "第一次諮詢是免費的。如果您決定委任，我再來安排下一次諮詢的時間。",
+                  hanja: "상담（相談）・무료（無料）・의뢰（依賴）・일정（日程）",
+                  g: "句型：-기로 하시면（如果您決定要……的話）表條件；의뢰하시기 是 의뢰하다 加敬語 -시- 後的名詞化，잡겠습니다 表說話者的意志「我來安排」。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+                { en: "작년 3월에 증권회사 영업 담당자가 이 주식을 계속 추천하면서, 회사에서 곧 호재가 발표될 것이고 절대 손해 보지 않는다고 했습니다.",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "句型：-으면서（同時進行「一邊……一邊……」）；-ㄹ 것이고 是未來推測的連接；-다고 했습니다 是間接引述「（他）說……」。",
+                    hanja: "증권（證券）・회사（會社）・영업（營業）・담당자（擔當者）・주식（株式）・추천（推薦）・호재（好材）・발표（發表）・절대（絕對）・손해（損害）",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+                { en: "주식을 언제 사셨습니까? 모두 얼마를 투자하셨고, 지금 손실은 대략 얼마입니까?",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "句型：사셨습니까 是 사다 加主體敬語 -시- 的正式疑問結尾；-셨고 連接兩個已完成的事實；대략 얼마입니까（大約多少）是問概數的固定問法。",
+                    hanja: "주식（株式）・투자（投資）・손실（損失）・대략（大略）",
+                    spk: "律師" },
+                { en: "3월부터 5월까지 나누어 사들였고, 전후로 약 300만 대만 달러를 투자했습니다. 지금은 주가가 60퍼센트 떨어져 손실이 약 180만 대만 달러입니다.",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "句型：-부터 -까지（從……到……）；나누어 사들였고 用 -고 連接先後事實；떨어져 是 -아/어 있다 的縮約，表下跌後維持的狀態。",
+                    hanja: "전후（前後）・투자（投資）・주가（株價）・손실（損失）",
+                    spk: "客戶" },
+                { en: "먼저 금융소비자 평가 기관에 평가를 신청할 수 있는데, 이 절차는 비용이 들지 않습니다. 평가로 해결되지 않으면 법원에 민사 소송을 제기합니다.",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "句型：신청할 수 있는데 用 -는데 帶出補充說明；해결되지 않으면（若不解決的話）是條件連接；소송을 제기합니다（提起訴訟）是法律固定搭配。",
+                    hanja: "금융（金融）・소비자（消費者）・평가（評價）・기관（機關）・신청（申請）・절차（節次）・비용（費用）・해결（解決）・법원（法院）・민사（民事）・소송（訴訟）・제기（提起）",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+                { en: "법원 절차에 들어가면 보통 먼저 조정을 진행합니다. 조정이 성립하지 않을 때에야 변론이 열리고, 마지막에 법관이 판결합니다.",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "句型：-에 들어가면（一進入……就）；-지 않을 때에야（要到不……的時候才）表先後條件；변론이 열리고 用 -고 連接程序步驟。",
+                    hanja: "법원（法院）・절차（節次）・조정（調停）・진행（進行）・성립（成立）・변론（辯論）・법관（法官）・판결（判決）",
+                    spk: "律師" },
+                { en: "먼저 계약 측면을 보겠습니다. 증권회사는 중개 계약에 따라 선량한 관리자의 주의 의무를 집니다. 영업 담당자의 부적절한 권유가 있었으므로 증권회사는 채무 불이행에 따른 손해배상 책임을 집니다.",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "句型：-에 따라（依據……）；선량한 관리자의 주의 의무 是民法概念的韓譯固定說法；-이/가 있었으므로（因為有……）引出原因；-에 따른（因……所生的）修飾責任。",
+                    hanja: "계약（契約）・측면（側面）・중개（仲介）・선량（善良）・관리자（管理者）・주의（注意）・의무（義務）・부적절（不適切）・권유（勸誘）・채무（債務）・불이행（不履行）・손해배상（損害賠償）・책임（責任）",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+                { en: "증권거래법 제20조 제1항은 유가증권의 매매에 허위, 사기 또는 그 밖에 타인을 오인하게 하는 행위가 있어서는 안 된다고 규정합니다. 수익을 보장한다는 말은 그 전형적인 예입니다.",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "句型：-이/가 있어서는 안 된다고 규정합니다（規定不得有……）是引用法條的句式；오인하게 하는 是使役表現（使……誤認）；-다는 말은（……的話）把引述內容名詞化作主詞。",
+                    hanja: "증권거래법（證券去來法）・유가증권（有價證券）・매매（賣買）・허위（虛僞）・사기（詐欺）・타인（他人）・오인（誤認）・행위（行爲）・규정（規定）・수익（收益）・보장（保障）・전형적（典型的）",
+                    spk: "律師" },
+                { en: "같은 조 제3항에 따라, 위반한 자는 선의의 취득자가 입은 손해를 배상해야 합니다. 의뢰인은 증권 중개업자를 통해 매수했으므로, 같은 조 제4항에 따라 취득자로 봅니다.",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "句型：-에 따라（依……）；배상해야 합니다（必須賠償）；-했으므로（因為已經……）引出原因；-로 봅니다（視為……）是法律視同規定的固定說法。",
+                    hanja: "위반（違反）・선의（善意）・취득자（取得者）・손해（損害）・배상（賠償）・증권（證券）・중개업자（仲介業者）・매수（買受）",
+                    spk: "律師" },
+                { en: "또한 영업 담당자는 증권회사의 피용자이므로, 민법 제188조에 따라 증권회사는 그와 연대하여 배상 책임을 집니다. 금융소비자보호법 제11조도 적합성과 설명 의무를 위반하여 손해를 입힌 금융기관의 배상 책임을 규정합니다.",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "句型：피용자（被用者）是韓國民法用語；-이므로（因為是……）引出原因；연대하여 배상 책임을 집니다（負連帶賠償責任）是固定說法；위반하여 손해를 입힌 是連接兩個要件的連用形。",
+                    hanja: "영업（營業）・담당자（擔當者）・피용자（被用者）・민법（民法）・연대（連帶）・배상（賠償）・책임（責任）・금융소비자보호법（金融消費者保護法）・적합성（適合性）・설명（說明）・의무（義務）・위반（違反）・손해（損害）・금융기관（金融機關）・규정（規定）",
+                    spk: "律師" },
+                { en: "저희가 입증해야 할 것은 세 가지입니다. 영업 담당자가 수익 보장을 말했다는 것, 그 말을 믿고 매수했다는 것, 그리고 실제 손실액입니다. 계좌 명세서, 통화 녹음, 담당자가 보낸 메시지를 모두 보관해 주십시오.",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "句型：입증해야 할 것은（應舉證的事項）＋-다는 것 名詞化列舉；믿고 매수했다（信賴而買進）用 -고 連接因果；보관해 주십시오 是正式的請求命令形。",
+                    hanja: "입증（立證）・영업（營業）・담당자（擔當者）・수익（收益）・보장（保障）・매수（買受）・실제（實際）・손실액（損失額）・계좌（計座）・명세서（明細書）・통화（通話）・녹음（錄音）・보관（保管）",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+                { en: "상대방이 입증해야 할 것은 당시 적합성 평가를 했고 위험을 충분히 설명했으며, 의뢰인이 확인한 기록이 있다는 것입니다. 금융소비자보호법 제9조와 제10조에 따라 이는 원래 증권회사의 법적 의무입니다.",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "句型：입증해야 할 것은 ... -다는 것입니다（應舉證的是……）的完整句框；했고、설명했으며 用 -고/-으며 並列已完成的事項；원래（本來）加強語氣。",
+                    hanja: "상대방（相對方）・입증（立證）・당시（當時）・적합성（適合性）・평가（評價）・위험（危險）・충분（充分）・설명（說明）・의뢰인（依賴人）・확인（確認）・기록（記錄）・금융소비자보호법（金融消費者保護法）・법적（法的）・의무（義務）",
+                    spk: "律師" },
+                { en: "저는 작년 중반에 이미 손실을 알았습니다. 지금까지 미뤄 왔는데, 이제 와서 청구하기에는 너무 늦지 않았습니까?",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "句型：이미（已經）＋過去式強調時間早；미뤄 왔는데 用 -아/어 오다 表一直拖延至今；-기에는 너무 늦지 않았습니까（要做……不會太晚吧）是委婉確認的問法。",
+                    hanja: "중반（中盤）・손실（損失）・청구（請求）",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+                { en: "증권거래법 제21조에 따라 이 종류의 손해배상 청구권은 배상받을 원인을 안 때부터 2년, 매매한 때부터 최장 5년이 지나면 소멸합니다. 민법 제197조도 불법행위 청구권에 대해 안 때부터 2년, 최장 10년을 정합니다. 아직 기간 안에 있지만 더 미루지 마십시오.",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "句型：안 때부터 2년（自知悉時起二年），때부터 是起算點的固定說法；-이/가 지나면 소멸합니다（經過……即消滅）；미루지 마십시오 是正式的否定命令。",
+                    hanja: "증권거래법（證券去來法）・손해배상（損害賠償）・청구권（請求權）・배상（賠償）・원인（原因）・매매（賣買）・최장（最長）・소멸（消滅）・민법（民法）・불법행위（不法行爲）・기간（期間）",
+                    spk: "律師" },
+                { en: "다만 단서 조항에 주의해야 합니다. 금융소비자보호법 제11조는, 증권회사가 손해가 적합성이나 설명 의무를 다하지 않아서 생긴 것이 아니라고 증명하면 배상 책임을 지지 않는다고 정합니다.",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "句型：다만（但是）開啟但書提醒；-아서 생긴 것이 아니다（並非因……而生）；증명하면 ... 지지 않는다（若證明……即不負……），條件加否定結果。",
+                    hanja: "단서（但書）・조항（條項）・주의（注意）・금융소비자보호법（金融消費者保護法）・손해（損害）・적합성（適合性）・설명（說明）・의무（義務）・증명（證明）・배상（賠償）・책임（責任）",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+                { en: "예외가 두 가지 더 있습니다. 민법 제188조 단서에 따라, 증권회사가 선임과 감독에 상당한 주의를 다했다고 증명하면 면책될 수 있습니다. 또 시장 전체의 하락으로 생긴 손실 부분은 법원이 보통 공제합니다.",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "句型：단서에 따라（依但書）；증명하면 면책될 수 있습니다（若證明得被免責），-될 수 있다 表可能；-으로 생긴 손실 부분（因……而生的損失部分）；공제합니다（扣除）。",
+                    hanja: "예외（例外）・민법（民法）・단서（但書）・선임（選任）・감독（監督）・상당（相當）・주의（注意）・증명（證明）・면책（免責）・시장（市場）・전체（全體）・하락（下落）・손실（損失）・부분（部分）・법원（法院）・공제（控除）",
+                    spk: "律師" },
+                { en: "정리하면, 청구권의 법적 근거는 분명하고 시효도 아직 남아 있습니다. 승패의 관건은 수익 보장의 증거가 완전히 보존되어 있는가입니다.",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "句型：정리하면（總結來說）是諮詢收尾的固定開頭；-이/가 남아 있습니다（還留有……）；-인가입니다（在於是否……）把間接疑問作結論。",
+                    hanja: "정리（整理）・청구권（請求權）・법적（法的）・근거（根據）・시효（時效）・승패（勝敗）・관건（關鍵）・수익（收益）・보장（保障）・증거（證據）・완전（完全）・보존（保存）",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+                { en: "제 제안은 이렇습니다. 먼저 평가를 신청하고, 동시에 변호사 명의의 공식 요구서를 보내 합의를 협상합니다. 합의가 되지 않으면 시효가 끝나기 전에 소송을 제기하겠습니다.",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "句型：제 제안은 이렇습니다（我的建議是這樣）開啟方案；신청하고, 보내 用 -고 串連並行步驟；-가 되지 않으면（若不成）；-기 전에（在……之前）＋제기하겠습니다（我將提起）表意志。",
+                    hanja: "제안（提案）・평가（評價）・신청（申請）・동시（同時）・변호사（辯護士）・명의（名義）・공식（公式）・요구서（要求書）・합의（合意）・협상（協商）・시효（時效）・소송（訴訟）・제기（提起）",
+                    spk: "律師" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "es", tab: "西語", lname: "Español", voice: "es-ES", prefix: "es", sentLabel: "FRASE",
+          days: [
+            {
+              day: 1, date: "2026-12-26", scene: "接案入門",
+              sentences: [
+                { en: "Buenos días, gracias por venir. Por favor, tome asiento.",
+                  zh: "早安，謝謝您前來。請坐。",
+                  g: "句型：tome asiento 是動詞 tomar 對 usted 的命令式（借用虛擬式現在式）；gracias por ＋原形動詞 venir 表感謝的原因。" },
+                { en: "¿Podría decirme brevemente qué problema legal necesita resolver hoy?",
+                  zh: "請您簡單告訴我，今天需要解決的法律問題是什麼？",
+                  g: "句型：podría 是 poder 的條件式，表委婉請求；qué 帶重音符號是疑問詞；necesita ＋原形動詞 resolver 表「需要做……」。" },
+                { en: "¿Cuándo ocurrió eso? ¿Ha recibido alguna notificación oficial?",
+                  zh: "那件事是什麼時候發生的？您收到過正式的通知嗎？",
+                  g: "句型：ocurrió 是簡單過去式（pretérito），表已結束的過去事件；ha recibido 是現在完成式（haber 現在式＋過去分詞），表與現在相關的經驗。" },
+                { en: "Según lo que me ha dicho, puedo explicarle sus opciones y el costo aproximado.",
+                  zh: "根據您告訴我的內容，我可以向您說明您的選項和大約的費用。",
+                  g: "句型：según（根據）可接名詞或子句；lo que 引導關係子句「……的內容」；puedo ＋原形動詞 explicarle，其中的 le 是間接受詞代名詞「向您」。" },
+                { en: "La primera consulta es gratuita. Si decide contratarme, podemos fijar otra reunión.",
+                  zh: "第一次諮詢是免費的。如果您決定委任我，我們可以再約一次會面。",
+                  g: "句型：si ＋直陳式現在式（decide）構成真實條件句；contratarme 是不定式 contratar 加受詞代名詞 me，代名詞後置附在不定式之後。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+                { en: "En marzo del año pasado, un agente de la casa de valores me recomendó esta acción una y otra vez. Me dijo que la empresa estaba a punto de anunciar buenas noticias y que era imposible perder dinero.",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "句型：未完成過去式（recomendó 用簡單過去、estaba 是未完成過去）區分一次性動作與持續狀態；estar a punto de＋原形動詞表「即將要……」；era imposible＋原形動詞表「不可能……」。",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+                { en: "¿Cuándo compró las acciones? ¿Cuánto invirtió en total y cuánto ha perdido hasta ahora?",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "句型：compró、invirtió 是簡單過去式，問已完成的買入與投入；ha perdido 是現在完成式加 hasta ahora（到目前為止），問累計損失。",
+                    spk: "律師" },
+                { en: "Compré en varias tandas entre marzo y mayo e invertí en total unos tres millones de dólares taiwaneses. El precio ha caído un sesenta por ciento, así que mi pérdida ronda el millón ochocientos mil.",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "句型：en varias tandas（分批）；entre marzo y mayo（在三月到五月之間）；ha caído un sesenta por ciento（跌了百分之六十）；rondar（約為、接近）表概數。",
+                    spk: "客戶" },
+                { en: "Primero podemos solicitar una evaluación ante la institución de evaluación de controversias de consumo financiero, que es gratuita. Si no se resuelve, presentaremos una demanda civil ante el tribunal.",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "句型：solicitar＋名詞（申請……）；ante（向、在……面前）用於機關；que es gratuita 關係子句補充；presentar una demanda（提起訴訟）是固定搭配，未來式 presentaremos 表計畫。",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+                { en: "Una vez en el tribunal, el juez suele disponer primero una mediación. Solo si la mediación fracasa se celebran los alegatos orales y, al final, el juez dicta sentencia.",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "句型：una vez＋介詞片語（一旦進入……）；soler＋原形動詞（通常會……）；solo si（只有在……才）；dictar sentencia（宣判）是固定搭配。",
+                    spk: "律師" },
+                { en: "Primero, el lado contractual: por el contrato de corretaje, la casa de valores le debe el deber de cuidado de un buen administrador. Como su agente hizo una recomendación indebida, la casa responde por daños y perjuicios por incumplimiento.",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "句型：por el contrato（依契約）；deber el deber de cuidado（負有注意義務）；responder por daños y perjuicios（負損害賠償責任）；como＋子句置於句首表原因。",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+                { en: "El artículo 20, párrafo primero, de la Ley de Transacciones de Valores dispone que la compraventa de valores no puede involucrar falsedad, fraude ni ninguna conducta que induzca a error a otros. Prometer una ganancia garantizada es un ejemplo típico de esa conducta.",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "句型：dispone que（規定……）；no puede involucrar（不得涉及）；que induzca a error 是虛擬式關係子句，描述「足以誤導」的性質；prometer＋名詞（承諾……）作主詞。",
+                    spk: "律師" },
+                { en: "Según el párrafo tercero del mismo artículo, quien infrinja esa norma debe indemnizar al adquirente de buena fe por el daño sufrido. Como usted compró a través de un corredor, el párrafo cuarto lo considera también adquirente.",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "句型：según（依……）；quien infrinja 用虛擬式表「任何違反的人」；indemnizar a alguien por（就……賠償某人）；considerar a alguien＋名詞（視某人為……）。",
+                    spk: "律師" },
+                { en: "Además, el agente es empleado de la casa de valores, por lo que, conforme al artículo 188 del Código Civil, la casa responde solidariamente con él. El artículo 11 de la Ley de Protección al Consumidor Financiero también impone responsabilidad a la institución que incumple sus deberes de idoneidad e información y causa un daño.",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "句型：además（另外）；por lo que（因此）引出結果；responder solidariamente（負連帶責任）；que incumple ... y causa ... 關係子句並列兩個要件。",
+                    spk: "律師" },
+                { en: "Debemos probar tres cosas: que el agente prometió una ganancia garantizada, que usted compró confiando en esa promesa y el monto real de su pérdida. Conserve sus estados de cuenta, las grabaciones de las llamadas y todos los mensajes del agente.",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "句型：debemos probar tres cosas 後接 que 子句並列；confiando en（信賴著）是動名詞表方式；conserve 是 usted 命令式，提醒保存證據。",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+                { en: "La otra parte debe probar que en su momento evaluó la idoneidad, explicó plenamente los riesgos y que existen registros confirmados por usted. Según los artículos 9 y 10 de la Ley de Protección al Consumidor Financiero, esos son deberes legales de la casa desde el principio.",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "句型：debe probar que ... 子句並列對方待證事項；en su momento（在當時）點出時間；desde el principio（從一開始、本來就）加強語氣。",
+                    spk: "律師" },
+                { en: "Ya me di cuenta de la pérdida a mediados del año pasado. He esperado hasta ahora; ¿no será demasiado tarde para reclamar?",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "句型：darse cuenta de（察覺）；a mediados de（在……中旬）；no será＋形容詞 是未來式表推測的委婉問法「不會是……吧」。",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+                { en: "El artículo 21 de la Ley de Transacciones de Valores le da dos años desde que conoció la causa de la indemnización, y cinco años como máximo desde la compraventa. El artículo 197 del Código Civil fija los mismos dos años para las reclamaciones extracontractuales, con un límite máximo de diez años. Todavía está dentro del plazo, pero no espere más.",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "句型：le da dos años desde que ...（自……起給您二年）；como máximo（最長）；fijar（定下）＋期間；dentro del plazo（在期間內）；no espere más 是 usted 否定命令式。",
+                    spk: "律師" },
+                { en: "Pero tenga en cuenta una excepción: según el artículo 11 de la Ley de Protección al Consumidor Financiero, la casa no responde si puede probar que su pérdida no fue causada por su incumplimiento de los deberes de idoneidad o de información.",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "句型：tenga en cuenta（請注意）是 usted 命令式；no responde si puede probar que ...（若能證明……即不負責）；fue causada por（由……所造成）受動式。",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+                { en: "Hay dos excepciones más: conforme a la salvedad del artículo 188 del Código Civil, la casa puede liberarse si prueba que actuó con el debido cuidado al seleccionar y supervisar al agente. Además, el tribunal suele descontar la parte de la pérdida causada por la caída general del mercado.",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "句型：hay（有、存在）；la salvedad（但書、保留條款）；puede liberarse si prueba que ...（若證明……得免責）；suele descontar（通常會扣除），soler＋原形動詞。",
+                    spk: "律師" },
+                { en: "En resumen: su fundamento jurídico es claro y la reclamación aún está en plazo. La clave del éxito es si la prueba de la promesa de ganancia está completa.",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "句型：en resumen（總之）開啟結論；estar en plazo（還在法定期間內）；la clave es si ...（關鍵在於是否……），si 引導間接問句。",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+                { en: "Mi consejo es este: solicite primero la evaluación y, al mismo tiempo, envíe una carta formal de requerimiento para negociar un acuerdo. Si se niegan a transigir, demandaremos antes de que venza el plazo.",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "句型：mi consejo es este: 冒號後接 usted 命令式給出方案；para negociar（為了談判）目的不定式；si se niegan a transigir（若拒絕和解）；antes de que venza 用虛擬式，antes de que 後必接虛擬式。",
+                    spk: "律師" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "la", tab: "拉丁語", lname: "Latīna", voice: "la", prefix: "la", sentLabel: "SENTENTIA",
+          days: [
+            {
+              day: 1, date: "2026-12-26", scene: "接案入門",
+              sentences: [
+                { en: "Salve, et gratias tibi ago quod venisti. Quaeso, sede.",
+                  zh: "您好，謝謝您前來。請坐。",
+                  g: "句型：gratias agere（道謝）接與格 tibi；quod ＋直陳式完成式 venisti（你已來）表原因；sede 是 sedēre 的命令式單數「請坐」；quaeso 是慣用的「請」。" },
+                { en: "Quaeso, dic mihi breviter quam quaestionem iuris hodie habeas.",
+                  zh: "請簡單告訴我，您今天有什麼法律問題？",
+                  g: "句型：間接問句——dic mihi 之後由疑問詞 quam 引導子句，動詞須用虛擬式 habeas（habēre 現在虛擬式第二人稱單數）；iuris 是 ius（法律）的所有格。" },
+                { en: "Quando id accidit? Accepistine ullam notificationem publicam?",
+                  zh: "那件事是什麼時候發生的？您收到過任何正式通知嗎？",
+                  g: "句型：語尾助詞 -ne 附在動詞 accepisti 後構成是非問句；accepisti 是 accipere 的完成式第二人稱單數；ullam（任何的）多用於疑問與否定句，修飾陰性受格 notificationem。" },
+                { en: "Ex iis quae dixisti, possum tibi optiones et sumptus proximos explicare.",
+                  zh: "根據您所說的，我可以向您說明選項與大約的費用。",
+                  g: "句型：quae dixisti 是關係子句（dixisti 完成式「你說過的」）；possum（能）＋不定式 explicare；tibi 是與格「向你」。" },
+                { en: "Prima consultatio gratuita est. Si me mandare vis, aliam congressionem constituere possumus.",
+                  zh: "初次諮詢是免費的。如果您想委任我，我們可以再安排一次會面。",
+                  g: "句型：si ＋直陳式現在式 vis（velle「想要」）構成真實條件句；mandare 是不定式「委託、委任」；possumus ＋不定式 constituere 表「我們可以安排」。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+                { en: "Mense Martio anni prioris, minister societatis pecuniariae has actiones mihi iterum atque iterum commendavit, dicens societatem mox bona nova nuntiaturam esse nec me pecuniam perdere posse.",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "句型：dicens 是現在分詞「一邊說著」；nuntiaturam esse 是未來分詞＋esse 的不定式，用於間接陳述（accusativus cum infinitivo）；nec ... posse 接續不定式句。",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+                { en: "Quando has actiones emisti? Quantum pecuniae omnino collocavisti, et quantum damnum adhuc passus es?",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "句型：emisti、collocavisti 是完成式第二人稱單數，問已完成的行為；quantum ...? 問數量；passus es 是 patior（遭受）的完成式受動形。",
+                    spk: "律師" },
+                { en: "A mense Martio ad Maium partibus emi et omnino circiter ter decies centena milia dollariorum Taiwanensium collocavi. Pretium sexaginta centesimis cecidit; damnum meum circiter decies octies centena milia est.",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "句型：a ... ad ...（從……到……）；partibus（分批地，奪格表方式）；ter decies centena milia 是羅馬式大數說法（三百萬＝30×10萬）；centesimis 是百分率的奪格。",
+                    spk: "客戶" },
+                { en: "Primum ad institutionem aestimationis controversiarum pecuniariarum confugere possumus, ut controversia aestimetur; hoc procedimentum gratuitum est. Si res non componetur, actionem civilem apud iudicem intendemus.",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "句型：confugere ad（求助於）；ut＋虛擬式 aestimetur 表目的；actio civilis（民事訴訟）；intendere actionem 是羅馬法以來的「提起訴訟」固定說法。",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+                { en: "Cum causa ad iudicem pervenerit, iudex plerumque primum mediationem constituit. Si mediatio frustra fuerit, tum demum oralis disputatio habebitur et iudex sententiam feret.",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "句型：cum＋完成虛擬式 pervenerit 表時間先行；tum demum（到那時才）；sententiam ferre（下判決）是古典固定說法；habebitur 是未來受動式。",
+                    spk: "律師" },
+                { en: "Primum ex contractu: societas ex contractu mandati tibi diligentiam boni administratoris debet. Quia minister eius improbe suasit, societas damna ob obligationem non impletam praestare debet.",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "句型：ex contractu（從契約面）；debere alicui diligentiam（對某人負注意義務）；quia＋直陳式引出原因；damna praestare（賠償損害）是法律拉丁固定說法。",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+                { en: "Articulus vicesimus, paragraphus prima, Legis de Commercio Valorum praecipit ne in emptione venditioneque valorum falsum, fraus aut alia actio sit quae alios in errorem inducat. Lucrum certum promittere huius rei exemplum typicum est.",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "句型：praecipit ne＋虛擬式（命令不得……）；quae ... inducat 是帶虛擬式的關係子句，表「足以……的」；promittere 作主詞的不定式（承諾……這件事）。",
+                    spk: "律師" },
+                { en: "Secundum paragraphum tertiam eiusdem articuli, qui eam violavit emptori bona fide damnum passum compensare debet. Quia per mandatarium emisti, paragraphus quarta te quoque emptorem esse statuit.",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "句型：secundum＋受格（依……）；qui eam violavit（違反它的人）關係子句作主詞；compensare alicui damnum（賠償某人的損害）；statuit te emptorem esse（規定你視為買受人），不定式句表視同內容。",
+                    spk: "律師" },
+                { en: "Praeterea minister est operarius societatis; secundum articulum centesimum octogesimum octavum Codicis Civilis, societas cum eo in solidum tenetur. Articulus undecimus Legis de Tutela Consumptorum Pecuniariorum etiam institutionem obligat quae officia convenientiae et explicationis violavit et damnum dedit.",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "句型：praeterea（另外）；in solidum teneri（負連帶責任）是羅馬法源流的固定說法；quae ... violavit et ... dedit 關係子句並列兩個要件。",
+                    spk: "律師" },
+                { en: "Tria nobis probanda sunt: ministrum lucrum certum promisisse, te fide eius promissi emisse, et quantitatem veri damni. Serva tabulas rationum, registrationes colloquiorum et omnia nuntia ministri.",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "句型：tria nobis probanda sunt（有三件事須由我方證明）用動名詞被動式；promisisse、emisse 是間接陳述的不定式列舉；serva 是命令式（保存好）。",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+                { en: "Pars adversa probare debet se tunc convenientiam aestimavisse, pericula plene explicavisse, et tabulas a te confirmatas exstare. Secundum articulos nonum et decimum Legis de Tutela Consumptorum Pecuniariorum, haec officia societatis ex lege sunt.",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "句型：probare debet se ... aestimavisse（須證明自己曾……）用間接陳述列舉；tunc（當時）；officia ex lege（法定義務）。",
+                    spk: "律師" },
+                { en: "Iam medio anno priore damnum animadverti. Num nimis serum est, quod usque adhuc exspectavi, ad reclamandum?",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "句型：iam（早就）＋完成式；num 引導預期否定答案的問句（不會……吧）；nimis serum（太晚）；ad＋動名詞 reclamandum 表目的。",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+                { en: "Articulus vicesimus primus Legis de Commercio Valorum tibi biennium dat ex die quo causam compensationis cognovisti, et summum quinquennium ex die emptionis. Articulus centesimus nonagesimus septimus Codicis Civilis idem biennium pro actionibus ex delicto ponit, cum limite summo decennii. Intra tempus adhuc es, sed ne diutius exspectes.",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "句型：biennium dare ex die quo ...（自……日起給予二年）；summum quinquennium（最長五年）；cum limite summo（帶最長上限）；ne＋虛擬式 exspectes 是否定命令。",
+                    spk: "律師" },
+                { en: "Sed cave exceptionem unam: secundum articulum undecimum Legis de Tutela Consumptorum Pecuniariorum, societas non tenetur si probare potest damnum tuum non ex violatione officiorum convenientiae aut explicationis ortum esse.",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "句型：cave＋受格（當心、注意……）是命令式提醒；non tenetur si probare potest（若能證明即不受拘束）；ortum esse 是 orior 完成分詞的不定式（已經產生）。",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+                { en: "Duae aliae exceptiones sunt: secundum provisionem articuli centesimi octogesimi octavi Codicis Civilis, societas liberari potest si probet se in eligendo et custodiendo ministro debita diligentia usam esse. Praeterea iudex partem damni ex communi mercatus declinatione ortam plerumque deducit.",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "句型：liberari potest si probet（若證明……得免責），probet 是條件子句的虛擬式；in eligendo et custodiendo 是動名詞奪格（在選任與監督上）；deducit（扣除）。",
+                    spk: "律師" },
+                { en: "In summa: fundamentum iuris tuum clarum est et actio adhuc in tempore est. Clavis victoriae est utrum probationes promissi lucri integre servatae sint.",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "句型：in summa（總之）開啟結論；in tempore esse（還在期間內）；utrum ... sint（是否……）引導間接問句，動詞用虛擬式；integre（完整地）。",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+                { en: "Hoc consilium meum est: primum aestimationem pete, et simul litteras formales mitte ad compositionem negotiandam. Si componere recusaverint, ante finem temporis agemus.",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "句型：hoc consilium meum est: 冒號後接命令式 pete、mitte 給出方案；ad＋動名詞 compositionem negotiandam（為了談和解）；si ... recusaverint（若拒絕）未來完成式表先行條件；agemus（我們將起訴）。",
+                    spk: "律師" }
+              ]
+            }
+          ]
+        },
+        {
+          code: "it", tab: "義大利語", lname: "Italiano", voice: "it-IT", prefix: "it", sentLabel: "FRASE",
+          days: [
+            {
+              day: 1, date: "2026-12-26", scene: "接案入門",
+              sentences: [
+                { en: "Buongiorno, grazie per essere venuto. Prego, si accomodi.",
+                  zh: "早安，謝謝您前來。請坐。",
+                  g: "句型：grazie per ＋過去不定式 essere venuto，表先於主句完成的動作；si accomodi 是 accomodarsi 對 Lei 的命令式，以虛擬式現在式表敬語命令。" },
+                { en: "Potrebbe dirmi brevemente quale problema legale deve risolvere oggi?",
+                  zh: "請您簡單告訴我，今天必須解決的法律問題是什麼？",
+                  g: "句型：potrebbe 是 potere 的條件式，表禮貌請求；dirmi 是不定式 dire 加代名詞 mi 附於詞尾；deve ＋不定式 risolvere（dovere 表「必須」）。" },
+                { en: "Quando è successo? Ha ricevuto qualche notifica ufficiale?",
+                  zh: "那是什麼時候發生的？您有收到正式的通知嗎？",
+                  g: "句型：近過去式（passato prossimo）——succedere 類變化動詞用 essere 作助動詞（è successo，過去分詞須與主詞性數一致），ricevere 則用 avere（ha ricevuto）。" },
+                { en: "In base a quanto mi ha detto, posso illustrarLe le Sue opzioni e i costi previsti.",
+                  zh: "根據您告訴我的內容，我可以向您說明您的選項與預估費用。",
+                  g: "句型：in base a（根據）＋quanto 引導的關係子句「您所說的內容」；illustrarLe 中大寫的 Le 是對 Lei 的與格代名詞，附於不定式之後並省略尾母音。" },
+                { en: "La prima consulenza è gratuita. Se decide di conferirmi l'incarico, possiamo fissare un altro incontro.",
+                  zh: "第一次諮詢是免費的。如果您決定委任我，我們可以再安排一次會面。",
+                  g: "句型：se ＋直陳式現在式（decide）構成真實條件句；conferire l'incarico 是「授予委任」的固定搭配；possiamo ＋不定式 fissare 表「我們可以安排」。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+                { en: "Nel marzo dell'anno scorso, un consulente della società di intermediazione mi ha raccomandato più volte questo titolo, dicendo che la società stava per annunciare buone notizie e che non avrei potuto perdere denaro.",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "句型：ha raccomandato 是近過去式；dicendo 是動詞現在分詞（gerundio），補充說明對方說的話；stare per＋不定式表「即將要……」；avrei potuto 是條件式完成時，用於過去的間接引述。",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+                { en: "Quando ha acquistato le azioni? Quanto ha investito in totale e quanto ha perso finora?",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "句型：ha acquistato、ha investito、ha perso 都是近過去式（avere＋過去分詞）；finora（到目前為止）修飾累計損失；in totale（總共）。",
+                    spk: "律師" },
+                { en: "Ho acquistato in più tranche tra marzo e maggio e ho investito in totale circa tre milioni di dollari taiwanesi. Il prezzo è sceso del sessanta per cento, quindi la mia perdita è di circa un milione e ottocentomila.",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "句型：in più tranche（分批）；tra marzo e maggio（在三月到五月之間）；è sceso del＋百分比，scendere 用 essere 作助動詞；quindi（所以）引出結果。",
+                    spk: "客戶" },
+                { en: "Possiamo prima chiedere una valutazione all'istituto di valutazione delle controversie finanziarie dei consumatori, una procedura gratuita. Se non si risolve, presenteremo una causa civile in tribunale.",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "句型：chiedere una valutazione a...（向……請求評估）；同位語 una procedura gratuita 補充說明性質；presenteremo 是未來式，表接下來的計畫步驟。",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+                { en: "Una volta in tribunale, il giudice di solito dispone prima una mediazione. Solo se la mediazione fallisce si svolge la discussione orale e, alla fine, il giudice pronuncia la sentenza.",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "句型：una volta＋片語（一旦……）；di solito（通常）＋現在式；solo se（只有在……才）；pronunciare la sentenza（宣判）是固定搭配。",
+                    spk: "律師" },
+                { en: "Primo, il profilo contrattuale: in base al contratto di intermediazione, la società Le deve la diligenza del buon amministratore. Poiché il suo consulente ha fatto una raccomandazione impropria, la società è responsabile per i danni da inadempimento.",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "句型：in base a（依據）；dovere la diligenza a qualcuno（對某人負注意義務）；poiché（因為）引出原因子句；responsabile per i danni da inadempimento（負債務不履行之損害）。",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+                { en: "L'articolo 20, primo comma, della Legge sulle Transazioni di Valori Mobiliari stabilisce che la compravendita di valori non può comportare falsità, frode o altra condotta idonea a indurre altri in errore. Promettere un profitto garantito ne è un esempio tipico.",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "句型：stabilisce che（規定……）；non può comportare（不得包含）；condotta idonea a＋不定式（足以……的行為）；ne è un esempio（是它的一個例子），ne 是部分代詞。",
+                    spk: "律師" },
+                { en: "Ai sensi del terzo comma dello stesso articolo, chi viola tale norma deve risarcire l'acquirente in buona fede per il danno subito. Poiché Lei ha acquistato tramite un intermediario, il quarto comma La considera a sua volta acquirente.",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "句型：ai sensi di（依……規定）；chi viola（違反的人）用直陳式泛指；risarcire qualcuno per（就……賠償某人）；considerare qualcuno＋名詞（視某人為……），La 是敬語受詞。",
+                    spk: "律師" },
+                { en: "Inoltre, il consulente è un dipendente della società, quindi, ai sensi dell'articolo 188 del Codice Civile, la società risponde in solido con lui. Anche l'articolo 11 della Legge sulla Tutela dei Consumatori Finanziari rende responsabile l'istituto che viola i doveri di adeguatezza e di informazione e causa un danno.",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "句型：inoltre（另外）；quindi（因此）；rispondere in solido（負連帶責任）是義大利法律固定說法；che viola ... e causa ... 關係子句並列要件。",
+                    spk: "律師" },
+                { en: "Dobbiamo provare tre cose: che il consulente ha promesso un rendimento garantito, che Lei ha acquistato facendo affidamento su quella promessa, e l'ammontare effettivo della perdita. Conservi gli estratti conto, le registrazioni delle telefonate e tutti i messaggi del consulente.",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "句型：dobbiamo provare tre cose 後接 che 子句並列；facendo affidamento su（信賴著）是 gerundio 表方式；conservi 是 Lei 命令式（虛擬式形），提醒保存證據。",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+                { en: "La controparte deve provare di aver valutato l'adeguatezza e di aver spiegato pienamente i rischi all'epoca, con registrazioni da Lei confermate. Ai sensi degli articoli 9 e 10 della Legge sulla Tutela dei Consumatori Finanziari, questi sono fin dall'inizio doveri legali della società.",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "句型：deve provare di＋過去不定式（aver valutato），表證明已完成的事項；all'epoca（在當時）；fin dall'inizio（本來就）加強語氣。",
+                    spk: "律師" },
+                { en: "Mi sono accorto della perdita già a metà dell'anno scorso. Ho aspettato fino ad ora: non è troppo tardi per reclamare?",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "句型：accorgersi di（察覺）用近過去式，過去分詞隨主詞變格（accorto）；già（早就）；troppo tardi per＋不定式（太晚而無法……）。",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+                { en: "L'articolo 21 della Legge sulle Transazioni di Valori Mobiliari Le concede due anni da quando ha conosciuto la causa del risarcimento, e al massimo cinque anni dalla compravendita. L'articolo 197 del Codice Civile fissa gli stessi due anni per le pretese da fatto illecito, con un limite massimo di dieci anni. È ancora nei termini, ma non aspetti oltre.",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "句型：concede due anni da quando ...（自……起給予二年）；al massimo（最長）；fissare（定下）＋期間；essere nei termini（還在法定期間內）；non aspetti oltre 是 Lei 否定命令式。",
+                    spk: "律師" },
+                { en: "Ma attenzione a un'eccezione: ai sensi dell'articolo 11 della Legge sulla Tutela dei Consumatori Finanziari, la società non risponde se può provare che la Sua perdita non è stata causata dalla violazione dei doveri di adeguatezza o di informazione.",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "句型：attenzione a（注意……）開啟提醒；non risponde se può provare che ...（若能證明……即不負責）；è stata causata da（由……所造成）是受動近過去式。",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+                { en: "Ci sono altre due eccezioni: ai sensi della clausola dell'articolo 188 del Codice Civile, la società può liberarsi se prova di aver usato la dovuta diligenza nella scelta e nella vigilanza del consulente. Inoltre, il tribunale di solito detrae la parte della perdita causata dal calo generale del mercato.",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "句型：ci sono（有、存在）；può liberarsi se prova di＋過去不定式（若證明自己曾……得免責）；detrarre（扣除）；causata dal calo（由下跌所造成）。",
+                    spk: "律師" },
+                { en: "In sintesi: il Suo fondamento giuridico è chiaro e la pretesa è ancora tempestiva. La chiave del successo è se le prove della promessa di profitto sono conservate per intero.",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "句型：in sintesi（總之）開啟結論；ancora tempestiva（仍然及時）；la chiave è se ...（關鍵在於是否……），se 引導間接問句；per intero（完整地）。",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+                { en: "Il mio consiglio è questo: chieda prima la valutazione e, allo stesso tempo, invii una lettera formale di diffida per negoziare un accordo. Se rifiutano, faremo causa prima della scadenza del termine.",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "句型：il mio consiglio è questo: 冒號後接 Lei 命令式給出方案；per negoziare（為了談判）目的不定式；prima della scadenza del termine（在期限屆滿前）。",
+                    spk: "律師" }
+              ]
+            }
+          ]
+        }
+      ];
+
+      var PLAN_START = "2026-12-24"; /* 第 1 天 */
+      var PLAN_TOTAL = 90;
+
+      /* ---------- 進度 ---------- */
+      function todayStr() {
+        var d = new Date();
+        var m = ("0" + (d.getMonth() + 1)).slice(-2);
+        var dd = ("0" + d.getDate()).slice(-2);
+        return d.getFullYear() + "-" + m + "-" + dd;
+      }
+      function dayDiff(a, b) { /* b - a，單位：天 */
+        return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
+      }
+      var today = todayStr();
+      var currentDay = dayDiff(PLAN_START, today) + 1;
+      if (currentDay < 1) currentDay = 1;
+      if (currentDay > PLAN_TOTAL) currentDay = PLAN_TOTAL;
+      document.getElementById("curDay").textContent = currentDay;
+      document.getElementById("progressFill").style.width = (currentDay / PLAN_TOTAL * 100) + "%";
+      document.getElementById("progressBar").setAttribute("aria-valuenow", currentDay);
+      var totalSentences = 0;
+      var noteParts = [];
+      LANGS.forEach(function (L) {
+        var last = L.days[L.days.length - 1];
+        var count = 0;
+        L.days.forEach(function (d) { count += d.sentences.length; });
+        totalSentences += count;
+        noteParts.push(L.tab + "收錄到第 " + last.day + " 天");
+      });
+      document.getElementById("progressNote").textContent =
+        noteParts.join("、") + "，共 " + totalSentences + " 句。";
+
+      /* ---------- 渲染語言分頁與每日句子 ---------- */
+      var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+      var ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+      var ICON_SOUND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+      var ICON_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+      /* 三組分頁：日韓組、英德組、西義拉組；組內依語言分段呈現 */
+      var GROUPS = [
+        { id: "jk", tab: "日韓組", members: "日語・韓語", codes: ["ja", "ko"] },
+        { id: "ed", tab: "英德組", members: "英語・德語", codes: ["en", "de"] },
+        { id: "sil", tab: "西義拉組", members: "西語・義大利語・拉丁語", codes: ["es", "it", "la"] }
+      ];
+
+      var tabsEl = document.getElementById("langTabs");
+      var daysEl = document.getElementById("days");
+      var currentGroup = GROUPS[0].id;
+      var groupPairs = {}; /* groupId -> [{ scene, days: { code: 原天數 } }] */
+
+      GROUPS.forEach(function (G, gi) {
+        var tab = document.createElement("button");
+        tab.type = "button";
+        tab.dataset.group = G.id;
+        tab.setAttribute("aria-pressed", String(gi === 0));
+        tab.appendChild(document.createTextNode(G.tab));
+        var members = document.createElement("span");
+        members.className = "lname";
+        members.textContent = G.members;
+        tab.appendChild(members);
+        tab.addEventListener("click", function () { setGroup(G.id); });
+        tabsEl.appendChild(tab);
+
+        var panel = document.createElement("div");
+        panel.className = "lang-panel";
+        panel.dataset.group = G.id;
+        if (gi !== 0) panel.hidden = true;
+
+        /* 組內合併顯示：以「場景」對齊配對——組內每個語言都有同一場景
+           的句子才併成一組，顯示天數依配對順序從第 1 天重新編號；
+           同場景、同句序的各語言句子併成一張卡，卡內第一行先顯示
+           中文，下面再依組別順序放各語言原句。英德組：英文第 2 天
+           「接案入門」與德文第 1 天「接案入門」是同一套句子，配成
+           英德組第 1 天；英文第 1 天車禍、第 3 天不動產尚無德文同
+           場景句子，不進英德組，德文補上同場景句子後會自動併入。 */
+        var pairs = buildPairs(G);
+        groupPairs[G.id] = pairs;
+
+        pairs.forEach(function (pair, pairIdx) {
+          var dayNum = pairIdx + 1;
+          var pairDate = "";
+          G.codes.forEach(function (code) {
+            var pd = dayOf(code, pair.days[code]);
+            if (pd && pd.date > pairDate) pairDate = pd.date;
+          });
+          var section = document.createElement("section");
+          section.className = "day" + (pairDate === today ? " is-today" : "");
+          section.dataset.dayNum = dayNum;
+          section.dataset.date = pairDate;
+          section.id = "day-" + G.id + "-" + dayNum;
+          section.setAttribute("aria-label", G.tab + "第 " + dayNum + " 天");
+
+          var head = document.createElement("div");
+          head.className = "day-head";
+          var titleWrap = document.createElement("div");
+          var h2 = document.createElement("h2");
+          h2.className = "day-title";
+          h2.textContent = "第 " + dayNum + " 天";
+          var dateSpan = document.createElement("span");
+          dateSpan.className = "date";
+          dateSpan.textContent = pairDate.replace(/-/g, "/");
+          h2.appendChild(dateSpan);
+          var scene = document.createElement("p");
+          scene.className = "day-scene";
+          scene.textContent = pair.scene;
+          titleWrap.appendChild(h2);
+          titleWrap.appendChild(scene);
+
+          var playAll = document.createElement("button");
+          playAll.type = "button";
+          playAll.className = "play-all";
+          playAll.dataset.group = G.id;
+          playAll.dataset.day = dayNum;
+          playAll.innerHTML = ICON_SOUND + "<span>連播本日全部</span>";
+          playAll.setAttribute("aria-label", "連播" + G.tab + "第 " + dayNum + " 天全部句子（各語言逐句對照）");
+          playAll.addEventListener("click", function () { togglePlayAll(G.id, dayNum, playAll); });
+
+          head.appendChild(titleWrap);
+          head.appendChild(playAll);
+          section.appendChild(head);
+
+          var maxLen = 0;
+          G.codes.forEach(function (code) {
+            var d = dayOf(code, pair.days[code]);
+            if (d && d.sentences.length > maxLen) maxLen = d.sentences.length;
+          });
+
+          var cards = document.createElement("div");
+          cards.className = "cards";
+          for (var si = 0; si < maxLen; si++) {
+            (function (idx) {
+              /* 段落標題列：本句任一語言帶有 sec（段首句）時，
+                 在卡片前插入全寬標題列 */
+              var secText = null;
+              for (var si2 = 0; si2 < G.codes.length; si2++) {
+                var sd = dayOf(G.codes[si2], pair.days[G.codes[si2]]);
+                if (sd && sd.sentences[idx] && sd.sentences[idx].sec) { secText = sd.sentences[idx].sec; break; }
+              }
+              if (secText) {
+                var secHead = document.createElement("div");
+                secHead.className = "sec-head";
+                secHead.textContent = secText;
+                cards.appendChild(secHead);
+              }
+
+              var card = document.createElement("article");
+              card.className = "card";
+              var num = document.createElement("div");
+              num.className = "card-num";
+              num.textContent = "第 " + (idx + 1) + " 句";
+              card.appendChild(num);
+
+              /* 中文放卡片最前面：取組內第一個語言的翻譯；
+                 同句帶有 spk 時，在「中文」標籤後再加說話者標籤 */
+              var zhText = null;
+              var spkText = null;
+              for (var ci = 0; ci < G.codes.length; ci++) {
+                var zd = dayOf(G.codes[ci], pair.days[G.codes[ci]]);
+                if (zd && zd.sentences[idx]) {
+                  zhText = zd.sentences[idx].zh;
+                  spkText = zd.sentences[idx].spk || null;
+                  break;
+                }
+              }
+              if (zhText) {
+                var zh = document.createElement("p");
+                zh.className = "zh zh-line";
+                var ztag = document.createElement("span");
+                ztag.className = "tag";
+                ztag.textContent = "中文";
+                zh.appendChild(ztag);
+                if (spkText) {
+                  var stag = document.createElement("span");
+                  stag.className = "tag";
+                  stag.textContent = spkText;
+                  zh.appendChild(stag);
+                }
+                zh.appendChild(document.createTextNode(zhText));
+                card.appendChild(zh);
+              }
+
+              G.codes.forEach(function (code) {
+                var L = langOf(code);
+                var srcDay = pair.days[code];
+                var d = dayOf(code, srcDay);
+                if (!d || !d.sentences[idx]) return;
+                var s = d.sentences[idx];
+
+                var line = document.createElement("div");
+                line.className = "line lang-" + L.code;
+                line.dataset.lang = L.code;
+                line.dataset.day = srcDay;
+                line.dataset.idx = idx;
+
+                var lbody = document.createElement("div");
+                lbody.className = "line-body";
+                var ltag = document.createElement("span");
+                ltag.className = "line-lang";
+                ltag.textContent = L.tab;
+                var en = document.createElement("p");
+                en.className = "en";
+                if (s.html) { en.innerHTML = s.html; } else { en.textContent = s.en; }
+                lbody.appendChild(ltag);
+                lbody.appendChild(en);
+                if (s.hanja) {
+                  var hj = document.createElement("p");
+                  hj.className = "hanja";
+                  var tag = document.createElement("span");
+                  tag.className = "tag";
+                  tag.textContent = "漢字標示";
+                  hj.appendChild(tag);
+                  hj.appendChild(document.createTextNode(s.hanja));
+                  lbody.appendChild(hj);
+                }
+                if (s.g) {
+                  var gr = document.createElement("p");
+                  gr.className = "grammar";
+                  var gtag = document.createElement("span");
+                  gtag.className = "tag";
+                  gtag.textContent = "句型・語法";
+                  gr.appendChild(gtag);
+                  gr.appendChild(document.createTextNode(s.g));
+                  lbody.appendChild(gr);
+                }
+
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "play-btn";
+                btn.setAttribute("aria-label", "播放" + L.tab + "第 " + (idx + 1) + " 句（可重複點按複誦）");
+                btn.innerHTML = '<span class="icon-play">' + ICON_PLAY + '</span><span class="icon-stop">' + ICON_STOP + '</span>';
+                btn.addEventListener("click", function () { toggleSentence(code, srcDay, idx); });
+
+                line.appendChild(lbody);
+                line.appendChild(btn);
+                card.appendChild(line);
+              });
+
+              cards.appendChild(card);
+            })(si);
+          }
+          section.appendChild(cards);
+          var backBtn = document.createElement("button");
+          backBtn.type = "button";
+          backBtn.className = "back-to-picker";
+          backBtn.textContent = "↑ 回選天數面板換一天";
+          backBtn.addEventListener("click", function () {
+            var pk = document.getElementById("dayPicker");
+            if (pk) pk.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          section.appendChild(backBtn);
+          panel.appendChild(section);
+        });
+        daysEl.appendChild(panel);
+      });
+
+      function setGroup(id) {
+        if (id === currentGroup) return;
+        stopAll();
+        currentGroup = id;
+        var tabs = tabsEl.querySelectorAll("button");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].setAttribute("aria-pressed", String(tabs[i].dataset.group === id));
+        }
+        var panels = daysEl.querySelectorAll(".lang-panel");
+        for (var j = 0; j < panels.length; j++) {
+          panels[j].hidden = panels[j].dataset.group !== id;
+        }
+        if (typeof renderDayPicker === "function") renderDayPicker();
+      }
+      function langOf(code) {
+        for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i];
+        return LANGS[0];
+      }
+      function dayOf(code, day) {
+        var L = langOf(code);
+        for (var i = 0; i < L.days.length; i++) if (L.days[i].day === day) return L.days[i];
+        return null;
+      }
+      /* 以場景對齊配對：以組內第一個語言的每日場景為準，組內每個語言
+         都有同場景句子才成一對；回傳 [{ scene, days: { code: 原天數 } }]，
+         順序照第一個語言的天數順序，顯示天數由呼叫端依序重新編號。 */
+      function buildPairs(G) {
+        var first = langOf(G.codes[0]);
+        var result = [];
+        first.days.forEach(function (d) {
+          var daysMap = {};
+          var ok = true;
+          G.codes.forEach(function (code) {
+            var L = langOf(code);
+            var found = null;
+            L.days.forEach(function (dd) { if (dd.scene === d.scene) found = dd; });
+            if (!found) { ok = false; } else { daysMap[code] = found.day; }
+          });
+          if (ok) result.push({ scene: d.scene, days: daysMap });
+        });
+        return result;
+      }
+
+      /* ---------- 設定收合 ---------- */
+      var controlsToggle = document.getElementById("controlsToggle");
+      var controlsBody = document.getElementById("controlsBody");
+      var controlsToggleText = document.getElementById("controlsToggleText");
+      controlsToggle.addEventListener("click", function () {
+        var collapsed = controlsBody.classList.toggle("collapsed");
+        controlsToggle.setAttribute("aria-expanded", String(!collapsed));
+        controlsToggleText.textContent = collapsed ? "顯示設定" : "隱藏設定";
+      });
+
+      /* ---------- 選天數面板 ---------- */
+      var dayPickerToggle = document.getElementById("dayPickerToggle");
+      var dayPickerBody = document.getElementById("dayPickerBody");
+      var dayPickerToggleText = document.getElementById("dayPickerToggleText");
+      dayPickerToggle.addEventListener("click", function () {
+        var collapsed = dayPickerBody.classList.toggle("collapsed");
+        dayPickerToggle.setAttribute("aria-expanded", String(!collapsed));
+        dayPickerToggleText.textContent = collapsed ? "顯示面板" : "隱藏面板";
+        dayPickerToggle.querySelector("svg").style.transform = collapsed ? "rotate(-90deg)" : "";
+      });
+
+      var dayPickerGrid = document.getElementById("dayPickerGrid");
+      var dayPickerMeta = document.getElementById("dayPickerMeta");
+      var dayPrevBtn = document.getElementById("dayPrev");
+      var dayNextBtn = document.getElementById("dayNext");
+      var viewAllBtn = document.getElementById("viewAll");
+      var viewSingleBtn = document.getElementById("viewSingle");
+      var selectedDayByGroup = {};
+      var viewMode = "all"; /* all＝全部顯示（跳轉）；single＝只看選取的那一天 */
+      var flashTimer = null;
+
+      function pickerPairs() { return groupPairs[currentGroup] || []; }
+      function selectedDay() {
+        var n = selectedDayByGroup[currentGroup] || 1;
+        var total = pickerPairs().length;
+        if (n < 1) n = 1;
+        if (total > 0 && n > total) n = total;
+        return n;
+      }
+      function currentPanelEl() {
+        return daysEl.querySelector('.lang-panel[data-group="' + currentGroup + '"]');
+      }
+      function daySectionEl(dayNum) {
+        var panel = currentPanelEl();
+        if (!panel) return null;
+        return panel.querySelector('.day[data-day-num="' + dayNum + '"]');
+      }
+      function applyViewMode() {
+        var panel = currentPanelEl();
+        if (!panel) return;
+        var sel = selectedDay();
+        var sections = panel.querySelectorAll(".day");
+        for (var i = 0; i < sections.length; i++) {
+          var dn = parseInt(sections[i].dataset.dayNum, 10);
+          sections[i].hidden = (viewMode === "single" && dn !== sel);
+        }
+        viewAllBtn.setAttribute("aria-pressed", String(viewMode === "all"));
+        viewSingleBtn.setAttribute("aria-pressed", String(viewMode === "single"));
+      }
+      function renderDayPicker() {
+        var pairs = pickerPairs();
+        var sel = selectedDay();
+        var G = groupOf(currentGroup);
+        dayPickerGrid.innerHTML = "";
+        pairs.forEach(function (pair, idx) {
+          var n = idx + 1;
+          var sec = daySectionEl(n);
+          var dstr = sec ? (sec.dataset.date || "") : "";
+          var isTodayChip = dstr === today;
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "day-chip" + (isTodayChip ? " is-today-chip" : "");
+          chip.setAttribute("aria-pressed", String(n === sel));
+          chip.setAttribute("aria-label", "跳到第 " + n + " 天" + (pair.scene ? "：" + pair.scene : ""));
+          chip.appendChild(document.createTextNode("第 " + n + " 天"));
+          var small = document.createElement("small");
+          small.textContent = isTodayChip ? "今天" : (dstr ? dstr.replace(/-/g, "/").slice(5) : pair.scene);
+          chip.appendChild(small);
+          chip.addEventListener("click", function () { goToDay(n, true); });
+          dayPickerGrid.appendChild(chip);
+        });
+        dayPickerMeta.innerHTML = "";
+        var strong = document.createElement("strong");
+        strong.textContent = G.tab;
+        dayPickerMeta.appendChild(strong);
+        dayPickerMeta.appendChild(document.createTextNode(
+          " 目前收錄 " + pairs.length + " 天，已選第 " + sel + " 天" +
+          (pairs.length ? "（" + pairs[sel - 1].scene + "）" : "") +
+          "。點下面任一天直接跳過去。"
+        ));
+        dayPrevBtn.disabled = sel <= 1;
+        dayNextBtn.disabled = sel >= pairs.length;
+        applyViewMode();
+      }
+      function goToDay(n, scroll) {
+        var total = pickerPairs().length;
+        if (n < 1 || n > total) return;
+        selectedDayByGroup[currentGroup] = n;
+        renderDayPicker();
+        if (!scroll) return;
+        var sec = daySectionEl(n);
+        if (!sec) return;
+        if (flashTimer) clearTimeout(flashTimer);
+        var all = daysEl.querySelectorAll(".day.is-target");
+        for (var i = 0; i < all.length; i++) all[i].classList.remove("is-target");
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        sec.classList.add("is-target");
+        flashTimer = setTimeout(function () { sec.classList.remove("is-target"); }, 1800);
+      }
+      dayPrevBtn.addEventListener("click", function () { goToDay(selectedDay() - 1, true); });
+      dayNextBtn.addEventListener("click", function () { goToDay(selectedDay() + 1, true); });
+      viewAllBtn.addEventListener("click", function () {
+        viewMode = "all";
+        applyViewMode();
+        renderDayPicker();
+        var sec = daySectionEl(selectedDay());
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      viewSingleBtn.addEventListener("click", function () {
+        viewMode = "single";
+        applyViewMode();
+        renderDayPicker();
+      });
+      renderDayPicker();
+
+      /* ---------- 顯示模式切換 ---------- */
+      var modeBoth = document.getElementById("modeBoth");
+      var modeEn = document.getElementById("modeEn");
+      function setMode(pure) {
+        document.body.classList.toggle("mode-pure", pure);
+        modeBoth.setAttribute("aria-pressed", String(!pure));
+        modeEn.setAttribute("aria-pressed", String(pure));
+      }
+      modeBoth.addEventListener("click", function () { setMode(false); });
+      modeEn.addEventListener("click", function () { setMode(true); });
+
+      /* ---------- 語速 ---------- */
+      var speedInput = document.getElementById("speed");
+      var speedVal = document.getElementById("speedVal");
+      var rate = parseFloat(speedInput.value);
+      speedInput.addEventListener("input", function () {
+        rate = parseFloat(speedInput.value);
+        speedVal.textContent = rate.toFixed(2).replace(/0$/, "") + "x";
+        player.playbackRate = rate; /* 播放中調整立即生效 */
+      });
+
+      /* ---------- 朗讀：預錄音檔優先，裝置語音備援 ---------- */
+      var playTip = document.getElementById("playTip");
+      var tipTimer = null;
+      function showTip(msg) {
+        playTip.textContent = msg;
+        playTip.classList.add("show");
+        if (tipTimer) clearTimeout(tipTimer);
+        tipTimer = setTimeout(function () { playTip.classList.remove("show"); }, 5000);
+      }
+
+      var player = new Audio();
+      player.preload = "auto";
+      var synth = window.speechSynthesis || null;
+
+      var playingLine = null;      /* 目前高亮的語言行 */
+      var queue = null;            /* 連播佇列 { group, day, items, pos } */
+      var token = 0;               /* 播放代號，換播時遞增以作廢舊回呼 */
+
+      function clearHighlight() {
+        if (playingLine) playingLine.classList.remove("is-playing");
+        playingLine = null;
+        var btns = document.querySelectorAll(".play-all.playing");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.remove("playing");
+          btns[i].querySelector("span").textContent = "連播本日全部";
+          btns[i].firstChild.outerHTML = ICON_SOUND;
+        }
+      }
+      function highlight(lang, day, idx) {
+        clearHighlight();
+        var line = document.querySelector('.line[data-lang="' + lang + '"][data-day="' + day + '"][data-idx="' + idx + '"]');
+        if (line) {
+          line.classList.add("is-playing");
+          playingLine = line;
+        }
+      }
+      function stopAll() {
+        token++;
+        queue = null;
+        player.pause();
+        try { player.removeAttribute("src"); player.load(); } catch (e) {}
+        if (synth) synth.cancel();
+        clearHighlight();
+      }
+
+      /* 裝置語音備援（尚無預錄音檔的句子才會走到這裡） */
+      function speakFallback(L, text, myToken, onDone) {
+        if (!synth) { showTip("這句的聲音還沒準備好，請稍後再試。"); if (onDone) onDone(); return; }
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = L.voice;
+        u.rate = rate;
+        var want = L.voice.toLowerCase();
+        var voices = synth.getVoices();
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.toLowerCase().replace("_", "-").indexOf(want) === 0) { u.voice = voices[i]; break; }
+        }
+        var finished = false;
+        function done() {
+          if (finished) return;
+          finished = true;
+          if (myToken !== token) return;
+          if (onDone) onDone();
+        }
+        u.onend = done;
+        u.onerror = done;
+        synth.speak(u);
+      }
+
+      function playSentence(lang, day, idx, myToken, onDone) {
+        var L = langOf(lang);
+        var d = dayOf(lang, day);
+        var text = d.sentences[idx].en;
+        var fellBack = false;
+        function fallback() {
+          if (fellBack || myToken !== token) return;
+          fellBack = true;
+          speakFallback(L, text, myToken, onDone);
+        }
+        player.onended = function () { if (myToken === token && !fellBack && onDone) onDone(); };
+        player.onerror = fallback;
+        /* 獨立版（pailaw.tw/practice）：音檔以 base64 文字檔儲存
+           （assets/audio/<檔名>.mp3.b64），載入解碼後播放；失敗落回裝置語音 */
+        var audioName = L.prefix + day + "s" + (idx + 1) + ".mp3";
+        fetch("assets/audio/" + audioName + ".b64")
+          .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+          .then(function (b64) {
+            if (myToken !== token || fellBack) return;
+            var bin = atob(b64.replace(/\s+/g, ""));
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            player.src = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+            player.playbackRate = rate;
+            var p = player.play();
+            if (p && p.catch) p.catch(fallback);
+          })
+          .catch(function () { fallback(); });
+      }
+
+      /* 單句複誦：點正在播的那句＝停止；點其他句＝換播 */
+      function toggleSentence(lang, day, idx) {
+        var isCurrent = playingLine &&
+          playingLine.dataset.lang === lang &&
+          playingLine.dataset.day === String(day) &&
+          playingLine.dataset.idx === String(idx) && !queue;
+        if (isCurrent) { stopAll(); return; }
+        stopAll();
+        var myToken = token;
+        highlight(lang, day, idx);
+        playSentence(lang, day, idx, myToken, function () {
+          if (myToken === token) clearHighlight();
+        });
+      }
+
+      /* 連播本日全部：逐句輪流播組內各語言（同句對照） */
+      function groupOf(id) {
+        for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i];
+        return GROUPS[0];
+      }
+      function togglePlayAll(groupId, day, btn) {
+        if (queue && queue.group === groupId && queue.day === day) { stopAll(); return; }
+        stopAll();
+        var myToken = token;
+        var G = groupOf(groupId);
+        var pair = (groupPairs[groupId] || [])[day - 1]; /* day 是顯示天數 */
+        if (!pair) return;
+        var maxLen = 0;
+        G.codes.forEach(function (code) {
+          var d = dayOf(code, pair.days[code]);
+          if (d && d.sentences.length > maxLen) maxLen = d.sentences.length;
+        });
+        var items = [];
+        for (var i = 0; i < maxLen; i++) {
+          G.codes.forEach(function (code) {
+            var d = dayOf(code, pair.days[code]);
+            if (d && d.sentences[i]) items.push({ lang: code, day: pair.days[code], idx: i });
+          });
+        }
+        if (!items.length) return;
+        queue = { group: groupId, day: day, items: items, pos: 0 };
+        markPlayAll(btn);
+        playNext(myToken);
+      }
+      function markPlayAll(btn) {
+        btn.classList.add("playing");
+        btn.querySelector("span").textContent = "停止連播";
+        btn.firstChild.outerHTML = ICON_PAUSE;
+      }
+      function playNext(myToken) {
+        if (!queue || myToken !== token) return;
+        if (queue.pos >= queue.items.length) {
+          queue = null;
+          clearHighlight();
+          return;
+        }
+        var it = queue.items[queue.pos];
+        highlight(it.lang, it.day, it.idx);
+        /* 連播時保持按鈕的「停止」狀態（highlight 會重置，這裡補回） */
+        var btn = document.querySelector('.play-all[data-group="' + queue.group + '"][data-day="' + queue.day + '"]');
+        if (btn && queue) markPlayAll(btn);
+        playSentence(it.lang, it.day, it.idx, myToken, function () {
+          if (!queue || myToken !== token) return;
+          queue.pos++;
+          setTimeout(function () { playNext(myToken); }, 450);
+        });
+      }
+
+      /* 離開頁面時停播 */
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopAll();
+      });
+    </script>
+  </body>
+</html>
