@@ -29,7 +29,7 @@ fetch "hermes-pkg/Dockerfile"            "${PKG_DIR}/Dockerfile"
 fetch "hermes-pkg/entrypoint.sh"         "${PKG_DIR}/entrypoint.sh"
 fetch "hermes-pkg/backup.sh"             "${PKG_DIR}/backup.sh"
 fetch "hermes-pkg/restore.sh"            "${PKG_DIR}/restore.sh"
-fetch "hermes-pkg/.env.example"          "${PKG_DIR}/.env.example"
+fetch "hermes-pkg/env.example"           "${PKG_DIR}/.env.example"
 fetch "hermes-pkg/usage-guard/guard.py"  "${PKG_DIR}/usage-guard/guard.py"
 fetch "hermes-deploy.sh"                 "${BUILD_DIR}/hermes-deploy.sh"
 
