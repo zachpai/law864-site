@@ -619,9 +619,9 @@
          同場景、同句序的各語言句子併成一張卡：卡片第一行先顯示中文
          （取組內第一個語言的翻譯），下面再依組別順序放各語言原句。
          顯示天數依配對順序從第 1 天重新編號；播放時各語言仍用自己
-         原本的天數對應音檔。英德組目前以英文第 2 天「接案入門」配
-         德文第 1 天「接案入門」為第 1 天；英文車禍、不動產兩天尚無
-         德文同場景句子，不進英德組，德文補上後會自動併入。
+         原本的天數對應音檔。2026-12-30 補齊：七語七個場景全數對齊
+         （車禍、接案入門、不動產漏水、證券七段、智財、預售屋交屋、
+         證券進階），三組各顯示 7 天。
          ============================================================ */
       var LANGS = [
         {
@@ -736,6 +736,81 @@
                     g: "句型：My advice is this: 冒號後接兩個祈使句給出行動方案；send a formal demand letter（寄發律師函）；before the limitation period expires（在時效屆滿前）是時間子句。",
                     spk: "律師" }
               ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+                { en: "When did you first use this trademark in Taiwan, and have you registered it?",
+                  zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                  g: "句型：When did you first …? 詢問首次的時間點；have you registered it 用現在完成式問是否已完成註冊。",
+                  spk: "律師" },
+                { en: "Did you find someone selling counterfeit products with your brand online?",
+                  zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                  g: "句型：find＋受詞＋現在分詞（發現某人正在做……）；counterfeit（仿冒的）；online（在網路上）。",
+                  spk: "律師" },
+                { en: "Please bring your registration certificate, and screenshots of the infringing listings.",
+                  zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                  g: "句型：Please bring … 祈使句列舉證物；registration certificate（註冊證）；screenshots of the infringing listings（侵權頁面的截圖）。",
+                  spk: "律師" },
+                { en: "We can ask the platform to take down the listings, and demand that the seller stop the infringement.",
+                  zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                  g: "句型：ask the platform to take down（要求平台下架）；demand that the seller stop … 中 demand 後接 that 子句，動詞用原形。",
+                  spk: "律師" },
+                { en: "If they refuse to stop, we can file a lawsuit and claim damages.",
+                  zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                  g: "句型：If they refuse to stop（若拒絕停止）是條件句；file a lawsuit（提起訴訟）、claim damages（請求損害賠償）是固定搭配。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+                { en: "When were you scheduled to take delivery of the house, and how long has the builder delayed it?",
+                  zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                  g: "句型：be scheduled to take delivery（原定要交屋）；how long has … delayed 用現在完成式問延遲持續了多久；take delivery（交屋、收房）。",
+                  spk: "律師" },
+                { en: "Did you find any defects during the handover inspection, such as cracks or water stains on the walls?",
+                  zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                  g: "句型：Did you find any defects during …?（在驗屋時發現瑕疵嗎）；such as 引出例子（cracks、water stains）。",
+                  spk: "律師" },
+                { en: "Please do not sign the handover form yet, and keep the inspection list and the photos.",
+                  zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                  g: "句型：do not sign … yet（先不要簽）是否定祈使句加 yet；keep（保留）與前句並列命令。",
+                  spk: "律師" },
+                { en: "We can ask the builder to fix every defect before the final payment is released.",
+                  zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                  g: "句型：ask the builder to fix … before …（要求建商在……前修好）；final payment is released 以被動式表尾款撥付。",
+                  spk: "律師" },
+                { en: "If the delay continues, we can claim a penalty for late delivery under the contract, or terminate the contract if the delay is serious.",
+                  zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                  g: "句型：claim a penalty for late delivery（請求遲延違約金）；or terminate the contract if …（嚴重時解除契約），以第二個 if 子句表條件升級。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+                { en: "When did you first notice the losses in your account?",
+                  zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                  g: "句型：When did you first notice …?（何時首次發現）詢問時間點；notice（注意到）比 discover 更口語常用。",
+                  spk: "律師" },
+                { en: "Did the broker explain the risks of margin trading before you invested?",
+                  zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                  g: "句型：Did the broker explain … before you invested? 以 before 子句切分時間先後；margin trading（融資交易）。",
+                  spk: "律師" },
+                { en: "Please keep every contract, risk disclosure, and recorded call.",
+                  zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                  g: "句型：keep every …（保留每一份……）是命令句列舉證據；risk disclosure（風險揭露文件）；recorded call（通話紀錄）。",
+                  spk: "律師" },
+                { en: "The limitation period may start from the day you discovered the fraud.",
+                  zh: "時效期間可能從你發現詐欺的那一天起算。",
+                  g: "句型：limitation period（時效期間）是法律名詞；start from the day …（自……日起算）；may 表不確定、待查證的語氣。",
+                  spk: "律師" },
+                { en: "If the firm offers a settlement, do not sign before we review the amount.",
+                  zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                  g: "句型：If the firm offers a settlement（若公司提出和解）是條件句；do not sign before we review …（我們審閱前不要簽）是否定命令加時間子句。",
+                  spk: "律師" }
+              ]
             }
           ]
         },
@@ -840,6 +915,131 @@
                     zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
                     g: "句型：Mein Rat: 冒號後接命令式給出方案；um ... zu verhandeln（為了談判……）目的不定式；kommt keine Einigung zustande（若談不成）是省略 wenn 的條件句；vor Ablauf der Frist（在期限屆滿前）。",
                     spk: "律師" }
+              ]
+            },
+            {
+              day: 3, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+                { en: "Bitte schildern Sie mir genau, wie der Unfall passiert ist.",
+                  zh: "請您詳細告訴我事故是怎麼發生的。",
+                  g: "句型：schildern Sie 是 Sie 命令式；wie 引導間接問句，動詞 passiert ist 移到子句句尾（完成式框形）。",
+                  spk: "律師" },
+                { en: "Wurden Sie verletzt, und haben Sie schon einen Arzt aufgesucht?",
+                  zh: "您有受傷嗎？已經就醫了嗎？",
+                  g: "句型：Wurden Sie verletzt 是被動完成式（wurden＋過去分詞）；haben Sie … aufgesucht 中過去分詞置於句尾。",
+                  spk: "律師" },
+                { en: "Haben Sie den Polizeibericht und Fotos von der Unfallstelle?",
+                  zh: "您有警方紀錄和現場照片嗎？",
+                  g: "句型：den Polizeibericht 是陽性受格（Akk.）；von der Unfallstelle 中 von 帶與格（Dat.），陰性名詞用 der。",
+                  spk: "律師" },
+                { en: "Die andere Partei könnte wegen fahrlässiger Körperverletzung strafrechtlich verantwortlich sein.",
+                  zh: "對方可能面臨過失傷害的刑事責任。",
+                  g: "句型：könnte 是 können 的第二虛擬式，表「可能」；wegen＋所有格（Gen.）表原因；strafrechtlich（刑事上的）。",
+                  spk: "律師" },
+                { en: "Wir sollten zuerst die Frist für eine Strafanzeige überprüfen.",
+                  zh: "我們要先確認提出刑事告訴的期限。",
+                  g: "句型：sollten 是 sollen 的第二虛擬式，語氣委婉的建議；Frist für＋受格表「……的期限」；不定式 überprüfen 置於句尾。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+                { en: "Haben Sie einen Kaufvertrag für die Wohnung unterschrieben, und wenn ja, wann?",
+                  zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？",
+                  g: "句型：unterschrieben 是完成式的過去分詞，置於句尾；wenn ja（若有）是簡潔的追問；Kaufvertrag（買賣契約）。",
+                  spk: "律師" },
+                { en: "Hat der Verkäufer den Wasserschaden vor dem Verkauf offengelegt?",
+                  zh: "賣方在出售前有揭露漏水問題嗎？",
+                  g: "句型：完成式 hat … offengelegt，過去分詞置於句尾；vor dem Verkauf 中 vor 帶與格，表時間「在……之前」。",
+                  spk: "律師" },
+                { en: "Bitte bringen Sie den Vertrag, die Zahlungsbelege und Fotos vom Schaden mit.",
+                  zh: "請帶契約、付款紀錄，以及損害的照片。",
+                  g: "句型：mitbringen 是可分動詞，命令式中 bringen … mit 前後分離；vom 是 von＋dem 的縮合。",
+                  spk: "律師" },
+                { en: "Wir können vom Verkäufer verlangen, den Schaden zu beheben oder den Kaufpreis zu mindern.",
+                  zh: "我們可以要求賣方修復損害，或減少買賣價金。",
+                  g: "句型：verlangen, … zu＋不定詞（要求……做）；beheben（修復）；Kaufpreis mindern（減少價金）是瑕疵擔保用語。",
+                  spk: "律師" },
+                { en: "Wenn der Verkäufer sich weigert, können wir vor einer Klage ein förmliches Anwaltsschreiben schicken.",
+                  zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。",
+                  g: "句型：sich weigern（拒絕）是反身動詞；條件子句 wenn 中動詞移到句尾；vor einer Klage（提訴前）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+                { en: "Wann haben Sie diese Marke zum ersten Mal in Taiwan benutzt, und haben Sie sie schon eintragen lassen?",
+                  zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                  g: "句型：zum ersten Mal（第一次）；eintragen lassen（使之註冊）用 lassen 表使役；sie 指 die Marke（陰性）。",
+                  spk: "律師" },
+                { en: "Haben Sie entdeckt, dass jemand im Internet gefälschte Produkte mit Ihrer Marke verkauft?",
+                  zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                  g: "句型：entdecken, dass 子句動詞移到句尾；gefälschte Produkte（仿冒商品）；mit Ihrer Marke（使用您的商標）。",
+                  spk: "律師" },
+                { en: "Bitte bringen Sie Ihre Eintragungsurkunde und Screenshots der rechtsverletzenden Angebote mit.",
+                  zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                  g: "句型：mitbringen 是可分動詞，命令式中前後分離；Eintragungsurkunde（註冊證）；rechtsverletzend（侵權的）是法律複合形容詞。",
+                  spk: "律師" },
+                { en: "Wir können die Plattform auffordern, die Angebote zu entfernen, und vom Verkäufer verlangen, die Verletzung zu unterlassen.",
+                  zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                  g: "句型：auffordern／verlangen＋zu 不定詞；unterlassen（停止、不再做）是侵權法核心動詞。",
+                  spk: "律師" },
+                { en: "Wenn er sich weigert aufzuhören, können wir Klage erheben und Schadensersatz fordern.",
+                  zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                  g: "句型：sich weigern, zu …（拒絕做……）；Klage erheben（提起訴訟）；Schadensersatz fordern（請求損害賠償）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+                { en: "Wann sollten Sie das Haus ursprünglich übernehmen, und wie lange hat der Bauträger die Übergabe schon verzögert?",
+                  zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                  g: "句型：sollten … übernehmen（原定要接房）；wie lange hat … verzögert 以完成式問持續時間；Bauträger（建商）。",
+                  spk: "律師" },
+                { en: "Haben Sie bei der Abnahme Mängel gefunden, zum Beispiel Risse oder Wasserflecken an den Wänden?",
+                  zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                  g: "句型：bei der Abnahme（在驗屋時）；Mängel（瑕疵）；zum Beispiel 引出例子；Risse（裂縫）。",
+                  spk: "律師" },
+                { en: "Bitte unterschreiben Sie das Übergabeprotokoll noch nicht und behalten Sie die Mängelliste und die Fotos.",
+                  zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                  g: "句型：noch nicht（還不要）是否定命令的緩和說法；behalten（保留）；Mängelliste（瑕疵清單）。",
+                  spk: "律師" },
+                { en: "Wir können verlangen, dass der Bauträger jeden Mangel behebt, bevor die Schlussrate gezahlt wird.",
+                  zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                  g: "句型：verlangen, dass 子句動詞移到句尾；bevor（在……之前）；wird gezahlt 是被動式（尾款被撥付）。",
+                  spk: "律師" },
+                { en: "Wenn die Verzögerung anhält, können wir eine Vertragsstrafe für die verspätete Übergabe fordern oder bei erheblicher Verzögerung vom Vertrag zurücktreten.",
+                  zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                  g: "句型：anhalten（持續）；Vertragsstrafe（違約金）；vom Vertrag zurücktreten（解除契約）是法律固定說法。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+                { en: "Wann haben Sie die Verluste auf Ihrem Konto zum ersten Mal bemerkt?",
+                  zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                  g: "句型：zum ersten Mal（第一次）；bemerkt 是完成式的過去分詞，置於句尾；Verluste（虧損）。",
+                  spk: "律師" },
+                { en: "Hat der Berater Ihnen vor Ihrer Investition die Risiken des Margin-Handels erklärt?",
+                  zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                  g: "句型：vor＋與格表時間先後；Ihnen 是與格（向您）；Margin-Handel（融資交易）；erklärt 是過去分詞，置於句尾。",
+                  spk: "律師" },
+                { en: "Bitte bewahren Sie jeden Vertrag, jede Risikoaufklärung und jede aufgezeichnete Besprechung auf.",
+                  zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                  g: "句型：aufbewahren 是可分動詞（bewahren … auf）；Risikoaufklärung（風險揭露）；aufgezeichnet（有紀錄的）。",
+                  spk: "律師" },
+                { en: "Die Verjährungsfrist könnte an dem Tag beginnen, an dem Sie den Betrug entdeckt haben.",
+                  zh: "時效期間可能從你發現詐欺的那一天起算。",
+                  g: "句型：Verjährung（時效）是法律核心名詞；könnte 表「可能」；an dem Tag, an dem … 以關係子句界定起算日。",
+                  spk: "律師" },
+                { en: "Wenn die Gesellschaft einen Vergleich anbietet, unterschreiben Sie bitte nichts, bevor wir den Betrag geprüft haben.",
+                  zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                  g: "句型：Vergleich（和解）；bevor 子句（在……之前）動詞移到句尾；nichts unterschreiben（什麼都不要簽）。",
+                  spk: "律師" }
               ]
             }
           ]
@@ -968,6 +1168,156 @@
                     html: "<ruby>私<rt>わたし</rt></ruby>の<ruby>提案<rt>ていあん</rt></ruby>はこうです。まず<ruby>評議<rt>ひょうぎ</rt></ruby>を<ruby>申<rt>もう</rt></ruby>し<ruby>立<rt>た</rt></ruby>て、<ruby>同時<rt>どうじ</rt></ruby>に<ruby>弁護士名義<rt>べんごしめいぎ</rt></ruby>の<ruby>正式<rt>せいしき</rt></ruby>な<ruby>請求書<rt>せいきゅうしょ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>って<ruby>和解<rt>わかい</rt></ruby>を<ruby>交渉<rt>こうしょう</rt></ruby>します。<ruby>合意<rt>ごうい</rt></ruby>できなければ、<ruby>時効<rt>じこう</rt></ruby>が<ruby>満了<rt>まんりょう</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>提訴<rt>ていそ</rt></ruby>しましょう。",
                     spk: "律師" }
               ]
+            },
+            {
+              day: 3, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+                { en: "事故がどのように起きたのか、詳しく教えてください。",
+                  html: "<ruby>事故<rt>じこ</rt></ruby>がどのように<ruby>起<rt>お</rt></ruby>きたのか、<ruby>詳<rt>くわ</rt></ruby>しく<ruby>教<rt>おし</rt></ruby>えてください。",
+                  zh: "請您詳細告訴我事故是怎麼發生的。",
+                  g: "句型：〜のか 把問句名詞化嵌入句中；教えてください 是「教える」的て形加ください，委婉請求。",
+                  spk: "律師" },
+                { en: "けがをされましたか。もう病院で診察を受けましたか。",
+                  html: "けがをされましたか。もう<ruby>病院<rt>びょういん</rt></ruby>で<ruby>診察<rt>しんさつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けましたか。",
+                  zh: "您有受傷嗎？已經就醫了嗎？",
+                  g: "句型：されました 是 する 的尊敬語過去形；診察を受ける（接受診察）是固定搭配；もう（已經）配過去形提問。",
+                  spk: "律師" },
+                { en: "警察の調書と現場の写真はお持ちですか。",
+                  html: "<ruby>警察<rt>けいさつ</rt></ruby>の<ruby>調書<rt>ちょうしょ</rt></ruby>と<ruby>現場<rt>げんば</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>はお<ruby>持<rt>も</rt></ruby>ちですか。",
+                  zh: "您有警方紀錄和現場照片嗎？",
+                  g: "句型：お持ちですか 是「持っている」的尊敬表現；調書（ちょうしょ）指警方筆錄。",
+                  spk: "律師" },
+                { en: "相手方は過失傷害の刑事責任を問われる可能性があります。",
+                  html: "<ruby>相手方<rt>あいてがた</rt></ruby>は<ruby>過失傷害<rt>かしつしょうがい</rt></ruby>の<ruby>刑事責任<rt>けいじせきにん</rt></ruby>を<ruby>問<rt>と</rt></ruby>われる<ruby>可能性<rt>かのうせい</rt></ruby>があります。",
+                  zh: "對方可能面臨過失傷害的刑事責任。",
+                  g: "句型：〜を問われる（被追究……）是受身形；可能性があります（有可能）是法律諮詢的常用緩和表現。",
+                  spk: "律師" },
+                { en: "まず、刑事告訴の期限を確認しましょう。",
+                  html: "まず、<ruby>刑事告訴<rt>けいじこくそ</rt></ruby>の<ruby>期限<rt>きげん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しましょう。",
+                  zh: "我們要先確認提出刑事告訴的期限。",
+                  g: "句型：まず（首先）開啟步驟；〜ましょう 是意志形，表「讓我們一起……」的提議。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+                { en: "そのマンションの売買契約を結びましたか。いつ結びましたか。",
+                  html: "そのマンションの<ruby>売買契約<rt>ばいばいけいやく</rt></ruby>を<ruby>結<rt>むす</rt></ruby>びましたか。いつ<ruby>結<rt>むす</rt></ruby>びましたか。",
+                  zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？",
+                  g: "句型：契約を結ぶ（簽訂契約）是固定搭配；過去形結びました 用來提問時間點。",
+                  spk: "律師" },
+                { en: "売主は売却前に水漏れを明らかにしていましたか。",
+                  html: "<ruby>売主<rt>うりぬし</rt></ruby>は<ruby>売却前<rt>ばいきゃくまえ</rt></ruby>に<ruby>水漏<rt>みずも</rt></ruby>れを<ruby>明<rt>あき</rt></ruby>らかにしていましたか。",
+                  zh: "賣方在出售前有揭露漏水問題嗎？",
+                  g: "句型：明らかにする（揭露）；〜ていましたか 詢問過去的存續狀態；売却前（在出售之前）。",
+                  spk: "律師" },
+                { en: "契約書と支払いの記録、それに損害の写真を持ってきてください。",
+                  html: "<ruby>契約書<rt>けいやくしょ</rt></ruby>と<ruby>支払<rt>しはら</rt></ruby>いの<ruby>記録<rt>きろく</rt></ruby>、それに<ruby>損害<rt>そんがい</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきてください。",
+                  zh: "請帶契約、付款紀錄，以及損害的照片。",
+                  g: "句型：持ってきてください（請帶來）；それに（以及）連接列舉項目。",
+                  spk: "律師" },
+                { en: "売主に損害の修理を求めるか、売買代金の減額を求めることができます。",
+                  html: "<ruby>売主<rt>うりぬし</rt></ruby>に<ruby>損害<rt>そんがい</rt></ruby>の<ruby>修理<rt>しゅうり</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めるか、<ruby>売買代金<rt>ばいばいだいきん</rt></ruby>の<ruby>減額<rt>げんがく</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めることができます。",
+                  zh: "我們可以要求賣方修復損害，或減少買賣價金。",
+                  g: "句型：〜を求める（要求）；減額（げんがく）指減少價金；〜ことができます 表「可以……」。",
+                  spk: "律師" },
+                { en: "売主が拒否すれば、訴訟の前にまず正式な弁護士書面を送ることができます。",
+                  html: "<ruby>売主<rt>うりぬし</rt></ruby>が<ruby>拒否<rt>きょひ</rt></ruby>すれば、<ruby>訴訟<rt>そしょう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にまず<ruby>正式<rt>せいしき</rt></ruby>な<ruby>弁護士書面<rt>べんごししょめん</rt></ruby>を<ruby>送<rt>おく</rt></ruby>ることができます。",
+                  zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。",
+                  g: "句型：〜ば 是條件形（如果）；訴訟の前に（提訴之前）；弁護士書面 指律師函。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+                { en: "この商標を台湾で初めて使ったのはいつですか。もう登録しましたか。",
+                  html: "この<ruby>商標<rt>しょうひょう</rt></ruby>を<ruby>台湾<rt>たいわん</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて<ruby>使<rt>つか</rt></ruby>ったのはいつですか。もう<ruby>登録<rt>とうろく</rt></ruby>しましたか。",
+                  zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                  g: "句型：〜のはいつですか 把問句焦點化；初めて（はじめて）表首次；登録しましたか 用完成的過去形。",
+                  spk: "律師" },
+                { en: "インターネット上であなたのブランドの模倣品を売っている人を見つけましたか。",
+                  html: "インターネット<ruby>上<rt>じょう</rt></ruby>であなたのブランドの<ruby>模倣品<rt>もほうひん</rt></ruby>を<ruby>売<rt>う</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけましたか。",
+                  zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                  g: "句型：〜ている人（正在……的人）以連體形修飾名詞；模倣品（もほうひん）指仿冒品。",
+                  spk: "律師" },
+                { en: "登録証と、侵害している商品ページのスクリーンショットを持ってきてください。",
+                  html: "<ruby>登録証<rt>とうろくしょう</rt></ruby>と、<ruby>侵害<rt>しんがい</rt></ruby>している<ruby>商品<rt>しょうひん</rt></ruby>ページのスクリーンショットを<ruby>持<rt>も</rt></ruby>ってきてください。",
+                  zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                  g: "句型：登録証（とうろくしょう）；侵害している（正在侵權的）以連體形修飾商品ページ。",
+                  spk: "律師" },
+                { en: "プラットフォームに商品ページの削除を求め、販売者に侵害をやめるよう求めることができます。",
+                  html: "プラットフォームに<ruby>商品<rt>しょうひん</rt></ruby>ページの<ruby>削除<rt>さくじょ</rt></ruby>を<ruby>求<rt>もと</rt></ruby>め、<ruby>販売者<rt>はんばいしゃ</rt></ruby>に<ruby>侵害<rt>しんがい</rt></ruby>をやめるよう<ruby>求<rt>もと</rt></ruby>めることができます。",
+                  zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                  g: "句型：〜に〜を求める（向……要求）；〜よう求める（要求對方做……）；削除（さくじょ）即下架移除。",
+                  spk: "律師" },
+                { en: "相手が拒否すれば、訴訟を起こして損害賠償を請求できます。",
+                  html: "<ruby>相手<rt>あいて</rt></ruby>が<ruby>拒否<rt>きょひ</rt></ruby>すれば、<ruby>訴訟<rt>そしょう</rt></ruby>を<ruby>起<rt>お</rt></ruby>こして<ruby>損害賠償<rt>そんがいばいしょう</rt></ruby>を<ruby>請求<rt>せいきゅう</rt></ruby>できます。",
+                  zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                  g: "句型：訴訟を起こす（提起訴訟）；損害賠償を請求する（請求損害賠償）是固定搭配；〜ば 是條件形。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+                { en: "引き渡しの予定はいつでしたか。建設会社はどれくらい遅れていますか。",
+                  html: "<ruby>引<rt>ひ</rt></ruby>き<ruby>渡<rt>わた</rt></ruby>しの<ruby>予定<rt>よてい</rt></ruby>はいつでしたか。<ruby>建設会社<rt>けんせつがいしゃ</rt></ruby>はどれくらい<ruby>遅<rt>おく</rt></ruby>れていますか。",
+                  zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                  g: "句型：予定はいつでしたか 以過去形問原定時間；どれくらい遅れていますか 用存續態問延遲的長度。",
+                  spk: "律師" },
+                { en: "引き渡しの検査で、壁のひびや水の跡などの欠陥は見つかりましたか。",
+                  html: "<ruby>引<rt>ひ</rt></ruby>き<ruby>渡<rt>わた</rt></ruby>しの<ruby>検査<rt>けんさ</rt></ruby>で、<ruby>壁<rt>かべ</rt></ruby>のひびや<ruby>水<rt>みず</rt></ruby>の<ruby>跡<rt>あと</rt></ruby>などの<ruby>欠陥<rt>けっかん</rt></ruby>は<ruby>見<rt>み</rt></ruby>つかりましたか。",
+                  zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                  g: "句型：〜などの（……等）引出例子；欠陥（けっかん）指瑕疵；見つかりましたか（有發現嗎）。",
+                  spk: "律師" },
+                { en: "まだ引き渡し書類に署名しないでください。検査リストと写真は保管しておいてください。",
+                  html: "まだ<ruby>引<rt>ひ</rt></ruby>き<ruby>渡<rt>わた</rt></ruby>し<ruby>書類<rt>しょるい</rt></ruby>に<ruby>署名<rt>しょめい</rt></ruby>しないでください。<ruby>検査<rt>けんさ</rt></ruby>リストと<ruby>写真<rt>しゃしん</rt></ruby>は<ruby>保管<rt>ほかん</rt></ruby>しておいてください。",
+                  zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                  g: "句型：〜ないでください（請先不要……）；保管しておいてください（請先保管好），〜ておく 表預先做好。",
+                  spk: "律師" },
+                { en: "尾金が支払われる前に、建設会社にすべての欠陥を直すよう求めることができます。",
+                  html: "<ruby>尾金<rt>おがね</rt></ruby>が<ruby>支払<rt>しはら</rt></ruby>われる<ruby>前<rt>まえ</rt></ruby>に、<ruby>建設会社<rt>けんせつがいしゃ</rt></ruby>にすべての<ruby>欠陥<rt>けっかん</rt></ruby>を<ruby>直<rt>なお</rt></ruby>すよう<ruby>求<rt>もと</rt></ruby>めることができます。",
+                  zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                  g: "句型：〜前に（在……之前）；支払われる 是受身形；〜よう求める（要求對方……）。",
+                  spk: "律師" },
+                { en: "遅れが続くようなら、契約に基づいて遅延の違約金を請求でき、深刻な場合は契約を解除することもできます。",
+                  html: "<ruby>遅<rt>おく</rt></ruby>れが<ruby>続<rt>つづ</rt></ruby>くようなら、<ruby>契約<rt>けいやく</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づいて<ruby>遅延<rt>ちえん</rt></ruby>の<ruby>違約金<rt>いやくきん</rt></ruby>を<ruby>請求<rt>せいきゅう</rt></ruby>でき、<ruby>深刻<rt>しんこく</rt></ruby>な<ruby>場合<rt>ばあい</rt></ruby>は<ruby>契約<rt>けいやく</rt></ruby>を<ruby>解除<rt>かいじょ</rt></ruby>することもできます。",
+                  zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                  g: "句型：〜ようなら（如果看起來會……）是條件表現；に基づいて（依據）；解除する（解除契約）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+                { en: "口座の損失に初めて気づいたのはいつですか。",
+                  html: "<ruby>口座<rt>こうざ</rt></ruby>の<ruby>損失<rt>そんしつ</rt></ruby>に<ruby>初<rt>はじ</rt></ruby>めて<ruby>気<rt>き</rt></ruby>づいたのはいつですか。",
+                  zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                  g: "句型：〜に気づく（注意到……）；初めて（首次）；〜のはいつですか 是焦點化問句。",
+                  spk: "律師" },
+                { en: "投資する前に、営業担当者は信用取引のリスクを説明しましたか。",
+                  html: "<ruby>投資<rt>とうし</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に、<ruby>営業担当者<rt>えいぎょうたんとうしゃ</rt></ruby>は<ruby>信用取引<rt>しんようとりひき</rt></ruby>のリスクを<ruby>説明<rt>せつめい</rt></ruby>しましたか。",
+                  zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                  g: "句型：〜する前に（在……之前）；信用取引（しんようとりひき）即融資交易；営業担当者 指營業員。",
+                  spk: "律師" },
+                { en: "契約書、リスク説明書、通話記録はすべて保管してください。",
+                  html: "<ruby>契約書<rt>けいやくしょ</rt></ruby>、リスク<ruby>説明書<rt>せつめいしょ</rt></ruby>、<ruby>通話記録<rt>つうわきろく</rt></ruby>はすべて<ruby>保管<rt>ほかん</rt></ruby>してください。",
+                  zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                  g: "句型：すべて（全部）強調完整保存；保管してください（請保管）是證據保全的指示句。",
+                  spk: "律師" },
+                { en: "時効期間は、詐欺に気づいた日から始まる可能性があります。",
+                  html: "<ruby>時効期間<rt>じこうきかん</rt></ruby>は、<ruby>詐欺<rt>さぎ</rt></ruby>に<ruby>気<rt>き</rt></ruby>づいた<ruby>日<rt>ひ</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>まる<ruby>可能性<rt>かのうせい</rt></ruby>があります。",
+                  zh: "時效期間可能從你發現詐欺的那一天起算。",
+                  g: "句型：時効期間（じこうきかん）；〜日から始まる（自……日起算）；可能性があります 表待確認的可能。",
+                  spk: "律師" },
+                { en: "会社が和解を持ちかけてきても、金額を確認する前に署名しないでください。",
+                  html: "<ruby>会社<rt>かいしゃ</rt></ruby>が<ruby>和解<rt>わかい</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちかけてきても、<ruby>金額<rt>きんがく</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>署名<rt>しょめい</rt></ruby>しないでください。",
+                  zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                  g: "句型：持ちかける（提出、探詢）；〜ても（即使……也）；確認する前に（在確認之前）。",
+                  spk: "律師" }
+              ]
             }
           ]
         },
@@ -1095,6 +1445,156 @@
                     hanja: "제안（提案）・평가（評價）・신청（申請）・동시（同時）・변호사（辯護士）・명의（名義）・공식（公式）・요구서（要求書）・합의（合意）・협상（協商）・시효（時效）・소송（訴訟）・제기（提起）",
                     spk: "律師" }
               ]
+            },
+            {
+              day: 3, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+                { en: "사고가 어떻게 발생했는지 자세히 말씀해 주십시오.",
+                  zh: "請您詳細告訴我事故是怎麼發生的。",
+                  hanja: "사고（事故）・발생（發生）",
+                  g: "句型：-는지 引導間接疑問；말씀해 주십시오 是 말씀하다 敬語加 -아/어 주십시오 的正式請託。",
+                  spk: "律師" },
+                { en: "다치셨습니까? 이미 병원에 다녀오셨습니까?",
+                  zh: "您有受傷嗎？已經就醫了嗎？",
+                  hanja: "병원（病院）",
+                  g: "句型：-셨습니까 是主體敬語的過去疑問形；다녀오셨습니까（去過回來了嗎）用來問是否已就醫。",
+                  spk: "律師" },
+                { en: "경찰 기록과 현장 사진을 가지고 계십니까?",
+                  zh: "您有警方紀錄和現場照片嗎？",
+                  hanja: "경찰（警察）・기록（記錄）・현장（現場）・사진（寫眞）",
+                  g: "句型：가지고 계십니까 是 가지다 的敬語存續表現「是否持有」；과 是書面語的並列助詞。",
+                  spk: "律師" },
+                { en: "상대방은 과실치상 혐의로 형사 책임을 질 수 있습니다.",
+                  zh: "對方可能面臨過失傷害的刑事責任。",
+                  hanja: "상대방（相對方）・과실（過失）・치상（致傷）・혐의（嫌疑）・형사（刑事）・책임（責任）",
+                  g: "句型：-ㄹ 수 있습니다 表可能性；책임을 지다（負責任）是固定搭配；혐의로（以……嫌疑）。",
+                  spk: "律師" },
+                { en: "먼저 형사 고소 기한을 확인해야 합니다.",
+                  zh: "我們要先確認提出刑事告訴的期限。",
+                  hanja: "형사（刑事）・고소（告訴）・기한（期限）・확인（確認）",
+                  g: "句型：-아야/어야 합니다 表義務「必須」；먼저（首先）標示處理順序。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+                { en: "그 아파트 매매 계약을 체결하셨습니까? 언제 체결하셨습니까?",
+                  zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？",
+                  hanja: "매매（賣買）・계약（契約）・체결（締結）",
+                  g: "句型：체결하셨습니까 是 체결하다 的敬語過去疑問；매매 계약（買賣契約）。",
+                  spk: "律師" },
+                { en: "매도인이 매매 전에 누수 사실을 알렸습니까?",
+                  zh: "賣方在出售前有揭露漏水問題嗎？",
+                  hanja: "매도인（賣渡人）・누수（漏水）・사실（事實）",
+                  g: "句型：-기 전에（在……之前）；알렸습니까 詢問是否已告知；누수（漏水）。",
+                  spk: "律師" },
+                { en: "계약서와 지급 기록, 그리고 손해 사진을 가져오십시오.",
+                  zh: "請帶契約、付款紀錄，以及損害的照片。",
+                  hanja: "계약서（契約書）・지급（支給）・기록（記錄）・손해（損害）・사진（寫眞）",
+                  g: "句型：가져오십시오 是正式請託命令形；와/과、그리고 連接列舉。",
+                  spk: "律師" },
+                { en: "매도인에게 손해의 수리를 요구하거나 매매 대금을 줄여 달라고 할 수 있습니다.",
+                  zh: "我們可以要求賣方修復損害，或減少買賣價金。",
+                  hanja: "매도인（賣渡人）・손해（損害）・수리（修理）・요구（要求）・매매（賣買）・대금（代金）",
+                  g: "句型：-거나（或者）連接選項；-아/어 달라고 하다（要求對方為我做……）。",
+                  spk: "律師" },
+                { en: "매도인이 거부하면 소송을 제기하기 전에 먼저 정식 변호사 서면을 보낼 수 있습니다.",
+                  zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。",
+                  hanja: "거부（拒否）・소송（訴訟）・제기（提起）・정식（正式）・변호사（辯護士）・서면（書面）",
+                  g: "句型：-(으)면 表條件；-기 전에（在提起訴訟之前）；정식（正式的）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+                { en: "이 상표를 대만에서 처음 사용하신 것은 언제입니까? 이미 등록하셨습니까?",
+                  zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                  hanja: "상표（商標）・사용（使用）・등록（登錄）",
+                  g: "句型：-ㄴ 것은 언제입니까 把焦點放在時間；처음（第一次）；등록하셨습니까 是敬語過去疑問。",
+                  spk: "律師" },
+                { en: "온라인에서 귀하의 브랜드로 위조 상품을 파는 사람을 발견하셨습니까?",
+                  zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                  hanja: "위조（僞造）・상품（商品）・발견（發見）",
+                  g: "句型：-는 사람을 발견하다（發現正在……的人）；위조 상품（仿冒商品）。",
+                  spk: "律師" },
+                { en: "등록증과 침해 상품 페이지의 스크린샷을 가져오십시오.",
+                  zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                  hanja: "등록증（登錄證）・침해（侵害）・상품（商品）",
+                  g: "句型：-와/과 並列名詞；-의 스크린샷（……的截圖）；가져오십시오 是正式請託。",
+                  spk: "律師" },
+                { en: "플랫폼에 상품 페이지를 내리도록 요구하고, 판매자에게 침해를 중단하도록 요구할 수 있습니다.",
+                  zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                  hanja: "상품（商品）・요구（要求）・판매자（販賣者）・침해（侵害）・중단（中斷）",
+                  g: "句型：-도록 요구하다（要求做到……）；내리다 在此指把頁面「下架」.",
+                  spk: "律師" },
+                { en: "상대방이 거부하면 소송을 제기하고 손해 배상을 청구할 수 있습니다.",
+                  zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                  hanja: "상대방（相對方）・거부（拒否）・소송（訴訟）・제기（提起）・손해（損害）・배상（賠償）・청구（請求）",
+                  g: "句型：-(으)면 表條件；손해 배상을 청구하다（請求損害賠償）是固定搭配。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+                { en: "원래 언제 집을 인도받기로 하셨습니까? 건설사는 얼마나 지연했습니까?",
+                  zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                  hanja: "인도（引渡）・건설사（建設社）・지연（遲延）",
+                  g: "句型：-기로 하셨습니까（原定要……嗎）；얼마나 지연했습니까 詢問延遲期間；인도받다（收房）。",
+                  spk: "律師" },
+                { en: "인도 검사 때 벽의 균열이나 물 자국 같은 하자를 발견하셨습니까?",
+                  zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                  hanja: "검사（檢査）・균열（龜裂）・하자（瑕疵）・발견（發見）",
+                  g: "句型：-나/이나（或）連接例子；같은（之類的）；하자 是建案瑕疵的用語。",
+                  spk: "律師" },
+                { en: "아직 인도 서류에 서명하지 마시고, 검사 목록과 사진을 보관해 두십시오.",
+                  zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                  hanja: "인도（引渡）・서류（書類）・서명（署名）・검사（檢査）・목록（目錄）・사진（寫眞）・보관（保管）",
+                  g: "句型：-지 마시고（請不要……）連接命令；-아/어 두십시오（請先……好）表預先處置。",
+                  spk: "律師" },
+                { en: "잔금이 지급되기 전에 건설사에게 모든 하자를 고치도록 요구할 수 있습니다.",
+                  zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                  hanja: "잔금（殘金）・지급（支給）・건설사（建設社）・하자（瑕疵）・요구（要求）",
+                  g: "句型：-기 전에（在……之前）；-도록 요구하다（要求做到……）；지급되다 是被動形。",
+                  spk: "律師" },
+                { en: "지연이 계속되면 계약에 따라 지연 위약금을 청구할 수 있고, 심각한 경우 계약을 해제할 수도 있습니다.",
+                  zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                  hanja: "지연（遲延）・계속（繼續）・계약（契約）・위약금（違約金）・청구（請求）・심각（深刻）・경우（境遇）・해제（解除）",
+                  g: "句型：-(으)면 表條件；-에 따라（依據……）；-ㄹ 수도 있습니다（也可能……）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+                { en: "계좌의 손실을 처음 알아차리신 것은 언제입니까?",
+                  zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                  hanja: "계좌（計座）・손실（損失）",
+                  g: "句型：알아차리다（察覺）；처음（第一次）；-ㄴ 것은 언제입니까 是焦點問句。",
+                  spk: "律師" },
+                { en: "투자하시기 전에 영업 사원이 신용 거래의 위험을 설명했습니까?",
+                  zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                  hanja: "투자（投資）・영업（營業）・신용（信用）・거래（去來）・위험（危險）・설명（說明）",
+                  g: "句型：-기 전에（在……之前）；신용 거래（融資交易）；설명했습니까 是過去疑問。",
+                  spk: "律師" },
+                { en: "모든 계약서와 위험 고지 문서, 통화 기록을 보관해 주십시오.",
+                  zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                  hanja: "계약서（契約書）・위험（危險）・고지（告知）・문서（文書）・통화（通話）・기록（記錄）・보관（保管）",
+                  g: "句型：모든（每一份）強調完整；-아/어 주십시오 是正式請託；위험 고지（風險揭露）。",
+                  spk: "律師" },
+                { en: "소멸 시효 기간은 사기를 발견한 날부터 시작될 수 있습니다.",
+                  zh: "時效期間可能從你發現詐欺的那一天起算。",
+                  hanja: "소멸（消滅）・시효（時效）・기간（期間）・사기（詐欺）・발견（發見）・시작（始作）",
+                  g: "句型：소멸 시효（消滅時效）是法律名詞；-부터 시작되다（自……起算）；-ㄹ 수 있습니다 表可能。",
+                  spk: "律師" },
+                { en: "회사에서 합의를 제안하더라도 금액을 검토하기 전에 서명하지 마십시오.",
+                  zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                  hanja: "회사（會社）・합의（合意）・제안（提案）・금액（金額）・검토（檢討）・서명（署名）",
+                  g: "句型：-더라도（即使……也）；-기 전에（在……之前）；-지 마십시오 是否定命令。",
+                  spk: "律師" }
+              ]
             }
           ]
         },
@@ -1199,6 +1699,131 @@
                     zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
                     g: "句型：mi consejo es este: 冒號後接 usted 命令式給出方案；para negociar（為了談判）目的不定式；si se niegan a transigir（若拒絕和解）；antes de que venza 用虛擬式，antes de que 後必接虛擬式。",
                     spk: "律師" }
+              ]
+            },
+            {
+              day: 3, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+                { en: "Por favor, cuénteme en detalle cómo ocurrió el accidente.",
+                  zh: "請您詳細告訴我事故是怎麼發生的。",
+                  g: "句型：cuénteme 是 contar 的 usted 命令式加代詞 me；cómo 引導間接疑問，動詞 ocurrió 用簡單過去式。",
+                  spk: "律師" },
+                { en: "¿Se lesionó usted? ¿Ya ha visto a un médico?",
+                  zh: "您有受傷嗎？已經就醫了嗎？",
+                  g: "句型：lesionarse 是反身動詞（受傷）；ha visto 是現在完成式（haber＋過去分詞），表「已經……過」。",
+                  spk: "律師" },
+                { en: "¿Tiene el informe policial y fotos del lugar de los hechos?",
+                  zh: "您有警方紀錄和現場照片嗎？",
+                  g: "句型：informe policial（警方報告）；del 是 de＋el 的縮合；lugar de los hechos（事發現場）是法律固定說法。",
+                  spk: "律師" },
+                { en: "La otra parte podría enfrentar responsabilidad penal por lesiones por negligencia.",
+                  zh: "對方可能面臨過失傷害的刑事責任。",
+                  g: "句型：podría 是 poder 的條件式，表「可能」；por 引出原因；lesiones por negligencia（過失傷害）。",
+                  spk: "律師" },
+                { en: "Primero debemos confirmar el plazo para presentar la querella.",
+                  zh: "我們要先確認提出刑事告訴的期限。",
+                  g: "句型：debemos＋不定詞表義務；plazo para＋不定詞（做……的期限）；querella 是刑事告訴。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+                { en: "¿Firmó un contrato de compraventa por el apartamento? ¿Cuándo lo firmó?",
+                  zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？",
+                  g: "句型：firmó 是 firmar 的簡單過去式；lo 是直接受詞代詞，指代 el contrato；compraventa（買賣）。",
+                  spk: "律師" },
+                { en: "¿El vendedor reveló la filtración de agua antes de la venta?",
+                  zh: "賣方在出售前有揭露漏水問題嗎？",
+                  g: "句型：reveló（揭露）用簡單過去式問已完成的行為；antes de＋名詞（在……之前）；filtración（漏水）。",
+                  spk: "律師" },
+                { en: "Traiga el contrato, los comprobantes de pago y las fotos de los daños.",
+                  zh: "請帶契約、付款紀錄，以及損害的照片。",
+                  g: "句型：traiga 是 traer 的 usted 命令式（不規則變化）；comprobantes de pago（付款憑證）。",
+                  spk: "律師" },
+                { en: "Podemos exigir al vendedor que repare el daño o que reduzca el precio de compra.",
+                  zh: "我們可以要求賣方修復損害，或減少買賣價金。",
+                  g: "句型：exigir a alguien que＋虛擬式（要求某人做……）；reduzca 是 reducir 的虛擬式現在式。",
+                  spk: "律師" },
+                { en: "Si el vendedor se niega, podemos enviar una carta formal de abogado antes de demandar.",
+                  zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。",
+                  g: "句型：se niega 是 negarse 的反身形（拒絕）；antes de＋不定詞（在……之前）；carta de abogado 指律師函。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+                { en: "¿Cuándo usó esta marca por primera vez en Taiwán? ¿Ya la ha registrado?",
+                  zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                  g: "句型：por primera vez（第一次）；la 指 la marca（陰性）；ha registrado 是現在完成式。",
+                  spk: "律師" },
+                { en: "¿Ha encontrado a alguien vendiendo productos falsificados con su marca en línea?",
+                  zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                  g: "句型：encontrar a alguien＋動名詞（發現某人正在……）；productos falsificados（仿冒商品）；en línea（在網路上）。",
+                  spk: "律師" },
+                { en: "Traiga su certificado de registro y las capturas de pantalla de las publicaciones infractoras.",
+                  zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                  g: "句型：traiga 是 usted 命令式；captura de pantalla（截圖）；infractor（侵權的）作形容詞。",
+                  spk: "律師" },
+                { en: "Podemos pedir a la plataforma que retire las publicaciones y exigir al vendedor que cese la infracción.",
+                  zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                  g: "句型：pedir a alguien que＋虛擬式；retire、cese 都是虛擬式；cesar la infracción（停止侵權）。",
+                  spk: "律師" },
+                { en: "Si se niegan a cesar, podemos presentar una demanda y reclamar daños y perjuicios.",
+                  zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                  g: "句型：negarse a＋不定詞（拒絕做……）；presentar una demanda（提起訴訟）；daños y perjuicios（損害賠償）是固定法律用語。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+                { en: "¿Cuándo estaba programada la entrega de la casa y cuánto tiempo la ha retrasado la constructora?",
+                  zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                  g: "句型：estaba programada（原定要）用過去未完成式；cuánto tiempo ha retrasado 以現在完成式問延遲長度；constructora（建商）。",
+                  spk: "律師" },
+                { en: "¿Encontró defectos durante la inspección de entrega, como grietas o manchas de agua en las paredes?",
+                  zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                  g: "句型：durante＋名詞（在……期間）；como 引出例子；grietas（裂縫）、manchas de agua（水痕）。",
+                  spk: "律師" },
+                { en: "No firme todavía el acta de entrega y conserve la lista de inspección y las fotos.",
+                  zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                  g: "句型：no firme todavía（先不要簽）是 usted 的否定命令加 todavía；conserve（請保留）是並列命令式。",
+                  spk: "律師" },
+                { en: "Podemos exigir a la constructora que repare cada defecto antes de que se libere el pago final.",
+                  zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                  g: "句型：exigir a alguien que＋虛擬式 repare；antes de que＋虛擬式（在……之前）；se libere 是反身被動（撥付）。",
+                  spk: "律師" },
+                { en: "Si el retraso continúa, podemos reclamar la pena por entrega tardía conforme al contrato o rescindirlo si el retraso es grave.",
+                  zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                  g: "句型：conforme al contrato（依契約）；pena（違約金）；rescindirlo 中 lo 指 el contrato（解除它）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+                { en: "¿Cuándo notó por primera vez las pérdidas en su cuenta?",
+                  zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                  g: "句型：notó 是 notar 的簡單過去式（注意到）；por primera vez（第一次）；pérdidas（虧損）。",
+                  spk: "律師" },
+                { en: "¿El agente le explicó los riesgos del margen de crédito antes de que usted invirtiera?",
+                  zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                  g: "句型：antes de que＋虛擬式 invirtiera（在您投資之前）；margen de crédito 指融資；le 是間接受詞代詞。",
+                  spk: "律師" },
+                { en: "Conserve todos los contratos, las declaraciones de riesgo y las grabaciones de llamadas.",
+                  zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                  g: "句型：conserve 是命令式列舉；declaración de riesgos（風險揭露）；grabaciones（錄音紀錄）。",
+                  spk: "律師" },
+                { en: "El plazo de prescripción podría comenzar el día en que descubrió el fraude.",
+                  zh: "時效期間可能從你發現詐欺的那一天起算。",
+                  g: "句型：prescripción（時效）是法律名詞；podría comenzar（可能起算）；el día en que（在……的那一天）。",
+                  spk: "律師" },
+                { en: "Si la empresa ofrece un acuerdo, no firme nada antes de que revisemos el monto.",
+                  zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                  g: "句型：ofrece un acuerdo（提出和解）；no firme nada（什麼都不要簽）；antes de que＋虛擬式 revisemos（我們審閱之前）。",
+                  spk: "律師" }
               ]
             }
           ]
@@ -1305,6 +1930,131 @@
                     g: "句型：hoc consilium meum est: 冒號後接命令式 pete、mitte 給出方案；ad＋動名詞 compositionem negotiandam（為了談和解）；si ... recusaverint（若拒絕）未來完成式表先行條件；agemus（我們將起訴）。",
                     spk: "律師" }
               ]
+            },
+            {
+              day: 3, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+                { en: "Quaeso, narra mihi diligenter quomodo casus evenerit.",
+                  zh: "請您詳細告訴我事故是怎麼發生的。",
+                  g: "句型：quaeso（請）置句首；quomodo 引導間接問句，從屬子句動詞用虛擬式 evenerit（完成虛擬式）。",
+                  spk: "律師" },
+                { en: "Vulneratusne es? Iamne medicum adivisti?",
+                  zh: "您有受傷嗎？已經就醫了嗎？",
+                  g: "句型：-ne 加在句首字後構成疑問句；vulneratus es 是完成被動式（受傷了）；adivisti 是 adeo 的完成式。",
+                  spk: "律師" },
+                { en: "Habesne acta vigilum et imagines photographicas loci?",
+                  zh: "您有警方紀錄和現場照片嗎？",
+                  g: "句型：acta vigilum（警方紀錄）；imagines photographicas（照片）；loci 是 locus 的所有格（地點的）。",
+                  spk: "律師" },
+                { en: "Altera pars fortasse accusationem iniuriae per neglegentiam factae subibit.",
+                  zh: "對方可能面臨過失傷害的刑事責任。",
+                  g: "句型：fortasse（可能）緩和語氣；iniuria per neglegentiam facta（因過失造成的傷害）；subibit（將承受）是 subeo 的未來式。",
+                  spk: "律師" },
+                { en: "Primum terminum accusationis criminalis confirmare debemus.",
+                  zh: "我們要先確認提出刑事告訴的期限。",
+                  g: "句型：primum（首先）；terminus＋所有格表「……的期限」；confirmare debemus（我們必須確認）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+                { en: "Subscripsistine contractui emptionis diaetae, et quando subscripsisti?",
+                  zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？",
+                  g: "句型：-ne 構成疑問句；contractui 是 contractus 的與格（subscribere 接與格）；diaeta 指公寓。",
+                  spk: "律師" },
+                { en: "Venditorne ante venditionem stillicidium aquae patefecit?",
+                  zh: "賣方在出售前有揭露漏水問題嗎？",
+                  g: "句型：ante＋受格表「在……之前」；stillicidium（漏水、滴漏）；patefecit（揭露了）是完成式。",
+                  spk: "律師" },
+                { en: "Quaeso, affer contractum, documenta solutionum et imagines damni.",
+                  zh: "請帶契約、付款紀錄，以及損害的照片。",
+                  g: "句型：affer 是 affero 的不規則命令式；documenta solutionum（付款紀錄）；damni 是 damnum 的所有格。",
+                  spk: "律師" },
+                { en: "A venditore postulare possumus ut damnum reficiat aut pretium emptionis minuat.",
+                  zh: "我們可以要求賣方修復損害，或減少買賣價金。",
+                  g: "句型：postulare ut＋虛擬式（要求……）；reficiat、minuat 都是虛擬式現在式；aut（或者）。",
+                  spk: "律師" },
+                { en: "Si venditor recusaverit, litteras formales advocati ante litem movere mittere possumus.",
+                  zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。",
+                  g: "句型：si＋未來完成式 recusaverit 表先行條件；ante litem movere（在提起訴訟之前）；litterae formales 指律師函。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+                { en: "Quando primum hoc insigne in Taivania usus es? Iamne illud registravisti?",
+                  zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                  g: "句型：primum（首次）；usus es 是 utor 的完成式（使用過）；registravisti 是 registro 的完成式。",
+                  spk: "律師" },
+                { en: "Invenistine aliquem in interrete merces adulterinas sub tuo insigni vendentem?",
+                  zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                  g: "句型：invenire aliquem＋現在分詞 vendentem（發現某人正在賣）；merces adulterinae（仿冒商品）；in interrete（在網路上）。",
+                  spk: "律師" },
+                { en: "Quaeso, affer testimonium registrationis et imagines paginarum violantium.",
+                  zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                  g: "句型：testimonium registrationis（註冊證）；imagines paginarum（頁面截圖）；violantium 是 violo 現在分詞的所有格複數。",
+                  spk: "律師" },
+                { en: "A suggestu postulare possumus ut paginas tollat, et a venditore exigere ut violationem desinat.",
+                  zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                  g: "句型：postulare ut＋虛擬式 tollat；exigere ut＋虛擬式 desinat（停止）；suggestus 指平台。",
+                  spk: "律師" },
+                { en: "Si recusaverint desistere, litem movere et compensationem damni petere possumus.",
+                  zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                  g: "句型：recusare＋不定詞（拒絕做……）；litem movere（提起訴訟）；compensatio damni（損害賠償）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+                { en: "Quando domum accipere debueras, et quamdiu aedificator traditionem distulit?",
+                  zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                  g: "句型：debueras 是 debeo 的過去完成式（原定應……）；quamdiu（多久）；distulit 是 differo 的完成式（延遲了）。",
+                  spk: "律師" },
+                { en: "In inspectione traditionis invenistine vitia, velut rimas aut maculas aquae in parietibus?",
+                  zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                  g: "句型：inspectio traditionis（交屋檢驗）；velut（例如）引出例子；vitia（瑕疵）；rimae（裂縫）。",
+                  spk: "律師" },
+                { en: "Noli adhuc tabulas traditionis subscribere; indicem inspectionis et imagines serva.",
+                  zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                  g: "句型：noli＋不定詞是否定命令（不要……）；adhuc（還、暫且）；serva 是命令式（保留）。",
+                  spk: "律師" },
+                { en: "Postulare possumus ut aedificator omnia vitia reficiat antequam ultima pensio solvatur.",
+                  zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                  g: "句型：postulare ut＋虛擬式；antequam＋虛擬式 solvatur（在撥付之前）；ultima pensio（尾款）。",
+                  spk: "律師" },
+                { en: "Si mora pergat, poenam morae ex contractu petere possumus, aut, si mora gravis sit, contractum solvere.",
+                  zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                  g: "句型：mora（遲延）；poena morae（遲延違約金）；si … sit 以虛擬式表條件；contractum solvere（解除契約）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+                { en: "Quando primum damna in ratione tua animadvertisti?",
+                  zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                  g: "句型：primum（首次）；animadvertisti 是 animadverto 的完成式（注意到）；ratio 在此指帳戶。",
+                  spk: "律師" },
+                { en: "Procuratorne, antequam pecuniam collocares, pericula negotiationis marginalis tibi explicavit?",
+                  zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                  g: "句型：antequam＋虛擬式 collocares（在你投入之前）；negotiatio marginalis（融資交易）；explicavit（說明了）。",
+                  spk: "律師" },
+                { en: "Quaeso, serva omnes contractus, documenta periculorum et acta colloquiorum telephonicorum.",
+                  zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                  g: "句型：serva 是命令式列舉；documenta periculorum（風險揭露文件）；acta colloquiorum（通話紀錄）。",
+                  spk: "律師" },
+                { en: "Tempus praescriptionis fortasse incipit ex die quo fraudem cognovisti.",
+                  zh: "時效期間可能從你發現詐欺的那一天起算。",
+                  g: "句型：praescriptio（時效）；incipere ex die quo（自……日起算）；fortasse（可能）表待查證的語氣。",
+                  spk: "律師" },
+                { en: "Si societas compositionem offerat, noli subscribere antequam summam inspexerimus.",
+                  zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                  g: "句型：si＋虛擬式 offerat（若提出）；compositio（和解）；noli subscribere（不要簽）；antequam＋虛擬式（在……之前）。",
+                  spk: "律師" }
+              ]
             }
           ]
         },
@@ -1410,6 +2160,131 @@
                     g: "句型：il mio consiglio è questo: 冒號後接 Lei 命令式給出方案；per negoziare（為了談判）目的不定式；prima della scadenza del termine（在期限屆滿前）。",
                     spk: "律師" }
               ]
+            },
+            {
+              day: 3, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+                { en: "Mi racconti in dettaglio come è avvenuto l'incidente.",
+                  zh: "請您詳細告訴我事故是怎麼發生的。",
+                  g: "句型：mi racconti 是 Lei 命令式的形式；come è avvenuto 中 avvenire 以 essere 作助動詞構成近過去式。",
+                  spk: "律師" },
+                { en: "Si è fatto male? È già stato da un medico?",
+                  zh: "您有受傷嗎？已經就醫了嗎？",
+                  g: "句型：farsi male（受傷）是反身表現；è stato da un medico（去看過醫生），da 表「到某人那裡」。",
+                  spk: "律師" },
+                { en: "Ha il verbale della polizia e le foto del luogo dell'incidente?",
+                  zh: "您有警方紀錄和現場照片嗎？",
+                  g: "句型：verbale（筆錄、報告）；della 是 di＋la 的縮合冠詞；luogo dell'incidente（事故地點）。",
+                  spk: "律師" },
+                { en: "L'altra parte potrebbe rispondere penalmente di lesioni colpose.",
+                  zh: "對方可能面臨過失傷害的刑事責任。",
+                  g: "句型：potrebbe 是 potere 的條件式（可能）；rispondere di（就……負責）；lesioni colpose（過失傷害）是刑法用語。",
+                  spk: "律師" },
+                { en: "Dobbiamo prima verificare il termine per presentare la querela.",
+                  zh: "我們要先確認提出刑事告訴的期限。",
+                  g: "句型：dobbiamo＋不定詞表義務；termine per＋不定詞（做……的期限）；querela 是刑事告訴。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+                { en: "Ha firmato un contratto di compravendita per l'appartamento? Quando l'ha firmato?",
+                  zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？",
+                  g: "句型：ha firmato 是近過去式；l'ha 中 lo 縮略，指代 il contratto；compravendita（買賣）。",
+                  spk: "律師" },
+                { en: "Il venditore ha rivelato la perdita d'acqua prima della vendita?",
+                  zh: "賣方在出售前有揭露漏水問題嗎？",
+                  g: "句型：rivelare（揭露）；perdita d'acqua（漏水）；prima della＋名詞（在……之前）。",
+                  spk: "律師" },
+                { en: "Porti il contratto, le ricevute di pagamento e le foto dei danni.",
+                  zh: "請帶契約、付款紀錄，以及損害的照片。",
+                  g: "句型：porti 是 portare 的 Lei 命令式；ricevute di pagamento（付款收據）；dei 是 di＋i 的縮合冠詞。",
+                  spk: "律師" },
+                { en: "Possiamo chiedere al venditore di riparare il danno o di ridurre il prezzo di acquisto.",
+                  zh: "我們可以要求賣方修復損害，或減少買賣價金。",
+                  g: "句型：chiedere a qualcuno di＋不定詞（要求某人做……）；ridurre il prezzo（減價）。",
+                  spk: "律師" },
+                { en: "Se il venditore rifiuta, possiamo inviare una formale lettera di avvocato prima di fare causa.",
+                  zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。",
+                  g: "句型：se＋直陳式表條件；prima di＋不定詞（在……之前）；fare causa（提起訴訟）。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+                { en: "Quando ha usato questo marchio per la prima volta a Taiwan? L'ha già registrato?",
+                  zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                  g: "句型：per la prima volta（第一次）；l'ha 中 lo 縮略，指 il marchio；ha registrato 是近過去式。",
+                  spk: "律師" },
+                { en: "Ha trovato qualcuno che vende online prodotti contraffatti con il suo marchio?",
+                  zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                  g: "句型：trovare qualcuno che＋直陳式（發現某人正在……）；prodotti contraffatti（仿冒商品）。",
+                  spk: "律師" },
+                { en: "Porti il certificato di registrazione e gli screenshot delle inserzioni in violazione.",
+                  zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                  g: "句型：porti 是 Lei 命令式；screenshot 是外來語；in violazione（處於侵權狀態）。",
+                  spk: "律師" },
+                { en: "Possiamo chiedere alla piattaforma di rimuovere le inserzioni ed esigere che il venditore cessi la violazione.",
+                  zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                  g: "句型：chiedere a qualcuno di＋不定詞；esigere che＋虛擬式（cessi）；rimuovere（移除、下架）。",
+                  spk: "律師" },
+                { en: "Se si rifiutano di cessare, possiamo fare causa e chiedere il risarcimento dei danni.",
+                  zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                  g: "句型：rifiutarsi di＋不定詞；fare causa（提告）；risarcimento dei danni（損害賠償）是固定用語。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+                { en: "Quando era prevista la consegna della casa, e di quanto l'ha ritardata il costruttore?",
+                  zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                  g: "句型：era prevista（原定）是未完成過去式的被動形；di quanto（延遲多少）問幅度；costruttore（建商）。",
+                  spk: "律師" },
+                { en: "Durante l'ispezione di consegna ha trovato difetti, come crepe o macchie d'acqua sui muri?",
+                  zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                  g: "句型：durante＋名詞；come 引出例子；difetti（瑕疵）；macchie d'acqua（水痕）。",
+                  spk: "律師" },
+                { en: "Non firmi ancora il verbale di consegna e conservi l'elenco dell'ispezione e le foto.",
+                  zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                  g: "句型：non firmi ancora（先不要簽）是 Lei 的否定命令；conservi（請保留）是並列命令式。",
+                  spk: "律師" },
+                { en: "Possiamo esigere che il costruttore ripari ogni difetto prima che venga versata la rata finale.",
+                  zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                  g: "句型：esigere che＋虛擬式 ripari；prima che＋虛擬式（在……之前）；venga versata 是被動虛擬式（被撥付）。",
+                  spk: "律師" },
+                { en: "Se il ritardo continua, possiamo chiedere la penale per la consegna tardiva secondo il contratto, oppure risolverlo se il ritardo è grave.",
+                  zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                  g: "句型：penale（違約金）；secondo il contratto（依契約）；risolverlo（解除它）中 lo 指 il contratto。",
+                  spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+                { en: "Quando ha notato per la prima volta le perdite sul suo conto?",
+                  zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                  g: "句型：ha notato 是近過去式（注意到）；per la prima volta（第一次）；perdite（虧損）。",
+                  spk: "律師" },
+                { en: "L'agente le ha spiegato i rischi del trading a margine prima che lei investisse?",
+                  zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                  g: "句型：prima che＋虛擬式 investisse（在您投資之前）；trading a margine（融資交易）；le（向您）是間接代詞。",
+                  spk: "律師" },
+                { en: "Conservi tutti i contratti, le informative sui rischi e le registrazioni delle chiamate.",
+                  zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                  g: "句型：conservi 是命令式；informativa sui rischi（風險揭露文件）；registrazioni delle chiamate（通話紀錄）。",
+                  spk: "律師" },
+                { en: "Il termine di prescrizione potrebbe decorrere dal giorno in cui ha scoperto la frode.",
+                  zh: "時效期間可能從你發現詐欺的那一天起算。",
+                  g: "句型：prescrizione（時效）；decorrere（起算）是法律動詞；il giorno in cui（在……的那一天）。",
+                  spk: "律師" },
+                { en: "Se la società offre una transazione, non firmi nulla prima che abbiamo esaminato l'importo.",
+                  zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                  g: "句型：transazione 在法律上指和解協議；non firmi nulla（什麼都不要簽）；prima che＋虛擬式（在……之前）。",
+                  spk: "律師" }
+              ]
             }
           ]
         }
@@ -1488,8 +2363,7 @@
            同場景、同句序的各語言句子併成一張卡，卡內第一行先顯示
            中文，下面再依組別順序放各語言原句。英德組：英文第 2 天
            「接案入門」與德文第 1 天「接案入門」是同一套句子，配成
-           英德組第 1 天；英文第 1 天車禍、第 3 天不動產尚無德文同
-           場景句子，不進英德組，德文補上同場景句子後會自動併入。 */
+           英德組第 1 天；2026-12-30 起七語場景全數對齊，三組各 7 天。 */
         var pairs = buildPairs(G);
         groupPairs[G.id] = pairs;
 
