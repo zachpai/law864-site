@@ -613,7 +613,7 @@
                                 的小標籤" }, ... ] }
          每句朗讀音檔放在 assets/audio/{prefix}{天數}s{句序}.mp3
          （英語 prefix=d，如 d2s3.mp3；德語 de、日語 ja、韓語 ko、
-          西語 es、拉丁語 la、義大利語 it），頁面會自動對應；
+          西語 es、拉丁語 la、義大利語 it、法語 fr），頁面會自動對應；
          尚無音檔的句子會改用裝置內建語音（依該語言）朗讀。
          顯示方式：三組（日韓／英德／西義拉）合併呈現——以場景對齊配對，
          同場景、同句序的各語言句子併成一張卡：卡片第一行先顯示中文
@@ -629,6 +629,9 @@
          每句 g 欄開頭為 S（主詞）／V（動詞）／O（受詞）標示，其後為
          句型說明；日語動詞另標（自）自動詞／（他）他動詞；韓語
          hanja 欄全面標示漢字語名詞的漢字（含 안녕（安寧））。
+         2027-01-01 法文加入（董事長親令）：法文編入西義拉組，第 1–7 天
+         主題、句序與中文對照與七語逐句一致，每句附 S／V／O 標示與句型
+         說明；八語各 47 句、共 376 句。法語音檔 prefix=fr。
          ============================================================ */
       var LANGS = [
         {
@@ -2324,6 +2327,226 @@
               ]
             }
           ]
+        },
+        {
+          code: "fr", tab: "法語", lname: "Français", voice: "fr-FR", prefix: "fr", sentLabel: "PHRASE",
+          days: [
+            {
+              day: 1, date: "2026-12-26", scene: "接案入門",
+              sentences: [
+{ en: "Bonjour, merci d'être venu. Veuillez vous asseoir, je vous en prie.",
+                    zh: "早安，謝謝您前來。請坐。",
+                    g: "S：vous（省略）｜V：merci d'être venu（感謝短語）／veuillez vous asseoir（命令式）｜O：無／vous（反身代名詞）。句型：merci de＋不定式表感謝；être venu 是複合不定式，表已完成的「前來」；veuillez 是 vouloir 的命令式，veuillez＋不定式是正式委婉的「請……」；s'asseoir 為反身動詞（就座）。" },
+{ en: "Pourriez-vous me dire brièvement quel problème juridique vous amène aujourd'hui ?",
+                    zh: "請您簡單告訴我，今天需要協助的法律問題是什麼？",
+                    g: "S：vous｜V：pourriez dire｜O：me＋quel 引導的間接問句；子句 S：quel problème juridique｜V：amène｜O：vous。句型：pourriez-vous 是 pouvoir 條件式加主詞倒裝，表委婉請求；dire＋間接問句作受詞；quel（什麼樣的）是疑問形容詞，修飾 problème。" },
+{ en: "Quand cela s'est-il produit, et avez-vous reçu un avis officiel ?",
+                    zh: "這件事是什麼時候發生的？您有收到任何正式通知嗎？",
+                    g: "S：cela／vous｜V：s'est produit／avez reçu｜O：se（反身代名詞）／un avis officiel。句型：quand＋倒裝（s'est-il produit）問發生時間；se produire 是反身動詞「發生」，用複合過去式；avez-vous reçu 是複合過去式疑問倒裝，問是否已收到通知。" },
+{ en: "D'après ce que vous m'avez expliqué, je peux vous présenter les options possibles et les coûts approximatifs.",
+                    zh: "根據您剛才所說，我可以說明您可以選擇的做法，以及大概的費用。",
+                    g: "S：je｜V：peux présenter｜O：les options possibles et les coûts approximatifs（vous 為間接受詞「向您」）。句型：d'après（根據）引出依據；ce que 引導關係子句「……的內容」；pouvoir＋不定式 présenter 表「可以說明」。" },
+{ en: "La première consultation est gratuite. Si vous décidez de me confier votre dossier, nous pourrons convenir d'un prochain rendez-vous.",
+                    zh: "初次諮詢是免費的。如果您決定委任，我們可以再約下一次面談。",
+                    g: "S：la première consultation／nous｜V：est／pourrons convenir｜O：無（gratuite 為補語）／d'un prochain rendez-vous；si 子句 S：vous｜V：décidez de confier｜O：votre dossier（me 為間接受詞）。句型：si＋直陳式現在式（décidez）構成真實條件句，主句用簡單未來式 pourrons；décider de＋不定式（決定做……）；confier son dossier à un avocat 即委任律師處理案件。" }
+              ]
+            },
+            {
+              day: 2, date: "2026-12-27", scene: "證券投資糾紛諮詢（完整七段）",
+              sentences: [
+{ en: "En mars de l'année dernière, un courtier de la société de valeurs mobilières n'arrêtait pas de me recommander cette action, en disant que la société allait annoncer de bonnes nouvelles et que je ne pouvais pas perdre d'argent.",
+                    zh: "去年三月，證券公司的營業員一直推薦我買這檔股票，說公司馬上要公布利多、穩賺不賠。",
+                    g: "S：un courtier de la société de valeurs mobilières｜V：n'arrêtait pas de recommander／disait（en disant 內）｜O：cette action（me 為間接受詞）／que 子句（所說內容）。句型：ne pas arrêter de＋不定式（不斷地……）用未完成過去式表持續；en disant 是動名詞（gérondif），引出對方說過的話；allait annoncer 是 aller 未完成過去式＋不定式，表「即將公布」。",
+                    sec: "第一段　案情簡述",
+                    spk: "客戶" },
+{ en: "Quand avez-vous acheté les actions ? Combien avez-vous investi au total, et combien avez-vous perdu jusqu'à présent ?",
+                    zh: "您是什麼時候買進的？總共投入多少錢？現在虧損大約多少？",
+                    g: "S：vous｜V：avez acheté／avez investi／avez perdu｜O：les actions／combien／combien。句型：諮詢開場三連問皆用複合過去式（passé composé）；combien 問金額；jusqu'à présent（到目前為止）點出累計至今的損失。",
+                    spk: "律師" },
+{ en: "J'ai acheté en plusieurs fois, de mars à mai, et j'ai investi environ trois millions de dollars taïwanais au total. Le cours de l'action a chuté de soixante pour cent, donc ma perte est d'environ un million huit cent mille.",
+                    zh: "我從三月到五月分批買進，前後投入大約新臺幣三百萬元；現在股價跌了六成，虧損約一百八十萬元。",
+                    g: "S：je／le cours de l'action／ma perte｜V：ai acheté, ai investi／a chuté／est｜O：environ trois millions de dollars taïwanais／無／無（d'environ… 為補語）。句型：en plusieurs fois（分批）；de mars à mai（從三月到五月）；a chuté de＋百分比，de 引出變化幅度；être d'environ（約為）表概數。",
+                    spk: "客戶" },
+{ en: "Nous pouvons d'abord saisir l'institution d'évaluation des litiges de consommation financière, dont la procédure est gratuite. Si cela n'aboutit pas, nous intenterons une action civile devant le tribunal.",
+                    zh: "我們可以先向金融消費評議中心申請評議，這個程序不用費用；評議不成，再向法院提起民事訴訟。",
+                    g: "S：nous｜V：pouvons saisir／intenterons｜O：l'institution d'évaluation des litiges de consommation financière／une action civile；dont 子句 S：la procédure｜V：est｜O：無（gratuite 為補語）。句型：saisir une institution（向機關提出申請、聲請）；dont 引導關係子句補充說明費用；si cela n'aboutit pas（若評議不成）；intenter une action（提起訴訟）是固定搭配，簡單未來式表計畫。",
+                    sec: "第二段　訴訟流程",
+                    spk: "律師" },
+{ en: "Une fois l'affaire devant le tribunal, le juge organisera en général d'abord une médiation. Ce n'est que si la médiation échoue que le tribunal tiendra les débats oraux et rendra ensuite un jugement.",
+                    zh: "進入法院程序後，通常會先安排調解；調解不成立，才會進行言詞辯論，最後由法官判決。",
+                    g: "S：le juge／le tribunal｜V：organisera／tiendra, rendra｜O：une médiation／les débats oraux, un jugement；une fois 短語表「（案件）一旦進入法院」。句型：une fois＋名詞短語（……之後）；ce n'est que si… que… 是分裂句，強調「只有在……才」；rendre un jugement（下判決）是固定搭配。",
+                    spk: "律師" },
+{ en: "D'abord, sur le plan contractuel : en vertu du contrat de courtage, la société de valeurs mobilières vous doit le devoir de diligence d'un bon administrateur. Son courtier ayant fait une recommandation abusive, la société est responsable des dommages résultant de l'inexécution.",
+                    zh: "先看契約面：證券商依經紀契約對您負有善良管理人的注意義務，營業員不當推介，證券商應負債務不履行的損害賠償責任。",
+                    g: "S：la société de valeurs mobilières／la société｜V：doit／est responsable｜O：le devoir de diligence d'un bon administrateur（vous 為間接受詞）／des dommages（responsable 的補足範圍）。句型：en vertu de（依……）；devoir＋名詞（負有……義務）；ayant fait 是 avoir 現在分詞的複合形，引出原因分詞子句；responsable des dommages résultant de l'inexécution（負因債務不履行所生損害的賠償責任）。",
+                    sec: "第三段　請求權基礎",
+                    spk: "律師" },
+{ en: "L'article 20, paragraphe 1, de la Loi sur les transactions de valeurs dispose que la négociation des valeurs mobilières ne doit comporter ni faux, ni fraude, ni aucun comportement susceptible d'induire autrui en erreur. La promesse d'un profit garanti est un exemple typique de ce type de comportement.",
+                    zh: "證券交易法第二十條第一項規定，有價證券的買賣不得有虛偽、詐欺或其他足致他人誤信的行為；保證獲利就是典型的誤信行為。",
+                    g: "S：l'article 20, paragraphe 1（主句）／la négociation des valeurs mobilières｜V：dispose／ne doit comporter｜O：que 子句（規定內容）／ni faux, ni fraude, ni aucun comportement susceptible d'induire autrui en erreur。句型：disposer que（規定……）；ne comporter ni… ni…（不得有……或……）；susceptible de＋不定式（足以……的）對譯法定用語「足致他人誤信」；induire autrui en erreur（使他人產生誤信）。",
+                    spk: "律師" },
+{ en: "Selon le paragraphe 3 du même article, quiconque enfreint cette règle doit indemniser l'acquéreur de bonne foi du préjudice subi. Comme vous avez acheté par l'intermédiaire d'un courtier, le paragraphe 4 vous considère aussi comme un acquéreur.",
+                    zh: "依同條第三項，違反的人對於善意取得人所受的損害，應負賠償責任；您是委託經紀商買進，依同條第四項，也視為取得人。",
+                    g: "S：quiconque enfreint cette règle／le paragraphe 4｜V：doit indemniser／considère｜O：l'acquéreur de bonne foi（du préjudice subi 為賠償範圍）／vous（comme un acquéreur 為補語）。句型：selon（依……）；quiconque（任何……的人）作主詞；indemniser quelqu'un de quelque chose（就某事對某人負賠償責任）；considérer quelqu'un comme（視某人為……）。",
+                    spk: "律師" },
+{ en: "En outre, le courtier est le salarié de la société, de sorte que, conformément à l'article 188 du Code civil, la société est solidairement responsable avec lui. L'article 11 de la Loi sur la protection des consommateurs financiers rend également responsable l'institution financière qui manque à ses devoirs d'adéquation et d'information et vous cause un préjudice.",
+                    zh: "另外，營業員是證券商的受僱人，依民法第一百八十八條，證券商應與他負連帶賠償責任；金融消費者保護法第十一條也規定，違反適合度及說明義務致您受損害者，應負損害賠償責任。",
+                    g: "S：le courtier／la société／l'article 11｜V：est／est responsable／rend responsable｜O：無（le salarié 為補語）／無（solidairement 表連帶）／l'institution financière（responsable 為補語）。句型：en outre（另外）開啟並列的請求基礎；de sorte que（因此）引出結果；solidairement responsable（負連帶賠償責任）；rendre quelqu'un responsable（使某人負責任），qui 子句並列 manque 與 cause 兩個要件動詞。",
+                    spk: "律師" },
+{ en: "Nous devons prouver trois choses : que le courtier a promis un rendement garanti, que vous avez acheté parce que vous vous êtes fié à cette promesse, et le montant réel de votre perte. Veuillez conserver vos relevés de compte, les enregistrements des appels et tous les messages de votre courtier.",
+                    zh: "我方要舉證三件事：營業員說過保證獲利、您是信賴他的說法才買進、以及實際虧損金額。請把對帳單、通話錄音和訊息紀錄都保存好。",
+                    g: "S：nous／vous（省略）｜V：devons prouver／veuillez conserver｜O：trois choses（兩個 que 子句與 le montant 並列為內容）／vos relevés de compte, les enregistrements des appels et tous les messages。句型：devoir prouver trois choses 後接並列子句，是列舉待證事項的標準句型；se fier à（信賴）；veuillez＋不定式是正式祈使，提醒保存證據。",
+                    sec: "第四段　舉證事項",
+                    spk: "律師" },
+{ en: "La partie adverse doit prouver qu'à l'époque elle a évalué l'adéquation, pleinement expliqué les risques, et qu'il existe des relevés confirmés par vous. Selon les articles 9 et 10 de la Loi sur la protection des consommateurs financiers, ce sont là, dès le départ, des obligations légales de la société.",
+                    zh: "對方要舉證的，是當時有做過適合度評估、充分說明風險，而且有您確認的紀錄；依金融消費者保護法第九條、第十條，這些本來就是證券商的法定義務。",
+                    g: "S：la partie adverse｜V：doit prouver｜O：que 子句（適合度評估、風險說明、確認紀錄三項）；末句 S：ce｜V：sont｜O：無（des obligations légales de la société 為補語）。句型：devoir prouver que… 子句並列對方的待證事項；à l'époque（在當時）點出時間；dès le départ（本來就、從一開始）置於補語前加強語氣。",
+                    spk: "律師" },
+{ en: "Je me suis aperçu de la perte dès le milieu de l'année dernière. Comme j'ai attendu jusqu'à maintenant, ne serait-il pas déjà trop tard pour réclamer ?",
+                    zh: "我去年中就發現虧損了，拖到現在才來處理，會不會已經過期、不能請求了？",
+                    g: "S：je／il（虛主詞）｜V：me suis aperçu／serait｜O：de la perte（s'apercevoir de 的補足）／無（trop tard 為補語）。句型：s'apercevoir de（察覺）用複合過去式；dès le milieu de（早在……中旬）；ne serait-il pas 是條件式加倒裝的委婉推測問法「會不會已經……」；trop tard pour＋不定式（太晚而不能……）。",
+                    sec: "第五段　時效",
+                    spk: "客戶" },
+{ en: "L'article 21 de la Loi sur les transactions de valeurs vous donne deux ans à compter du jour où vous avez eu connaissance de la cause de l'indemnisation, et cinq ans au maximum à compter de la transaction. L'article 197 du Code civil fixe les mêmes deux ans pour les actions en responsabilité délictuelle, avec une limite extérieure de dix ans. Vous êtes encore dans le délai, mais n'attendez plus.",
+                    zh: "證券交易法第二十一條規定，這類損害賠償請求權，自您知道有得受賠償的原因時起，二年間不行使就會消滅，自買賣時起最長五年；民法第一百九十七條對侵權請求權也是知悉起二年、最長十年。您目前還在期間內，但不要再拖。",
+                    g: "S：l'article 21／l'article 197｜V：donne／fixe｜O：vous（間接受詞）＋deux ans／les mêmes deux ans（avec une limite extérieure de dix ans）。句型：donner deux ans à compter du jour où…（自……日起算給予二年）；au maximum（最長）；fixer（定下）＋期間；être encore dans le délai（目前還在期間內）；n'attendez plus 是否定命令式（不要再拖）。",
+                    spk: "律師" },
+{ en: "Mais notez une exception : selon l'article 11 de la Loi sur la protection des consommateurs financiers, la société n'est pas responsable si elle peut prouver que votre perte n'a pas été causée par son manquement aux devoirs d'adéquation ou d'information.",
+                    zh: "但有一個但書要注意：金融消費者保護法第十一條規定，證券商如果能證明損害不是因為它未做好適合度或說明義務所造成的，就不在賠償之列。",
+                    g: "S：la société｜V：n'est pas responsable／peut prouver｜O：無（responsable 為補語）／que 子句（損害非因義務未盡所致）。句型：notez（請注意）是命令式，開啟但書；n'être pas responsable si elle peut prouver que…（若能證明……即不負賠償責任）；n'a pas été causée par 是被動式複合過去式（不是因為……所造成）。",
+                    sec: "第六段　但書例外",
+                    spk: "律師" },
+{ en: "Il existe deux autres exceptions. Selon la réserve de l'article 188 du Code civil, la société peut être exonérée de responsabilité si elle prouve qu'elle a agi avec la diligence requise pour choisir et superviser le courtier. En outre, le tribunal déduira en général la partie de la perte causée par la baisse générale du marché.",
+                    zh: "還有兩個例外：民法第一百八十八條但書，證券商若能證明選任監督已盡相當注意，可以免責；另外，大盤整體下跌造成的損失，法院通常會扣除，不會全部算在對方身上。",
+                    g: "S：la société／le tribunal｜V：peut être exonérée／déduira｜O：無（être exonérée 為被動）／la partie de la perte causée par la baisse générale du marché。句型：il existe（還有、存在）；la réserve 即條文的「但書」；être exonéré de responsabilité si elle prouve que…（若證明……得免責）；déduire la partie de la perte causée par…（扣除由……造成的損失部分），causée par 是過去分詞短語。",
+                    spk: "律師" },
+{ en: "En résumé : votre fondement juridique est clair et votre demande est encore dans les délais. La clé de la victoire est de savoir si les preuves de la promesse de rendement garanti sont intégralement conservées.",
+                    zh: "總結來說，您的請求權基礎明確、時效也還來得及；成敗的關鍵，在於保證獲利的證據保全得完不完整。",
+                    g: "S：votre fondement juridique／la clé de la victoire｜V：est／est｜O：無（clair 為補語）／de savoir si 子句（證據是否完整保存）。句型：en résumé（總結來說）開啟結論；être encore dans les délais（還在時效內）；la clé est de savoir si…（勝敗關鍵在於是否……），si 引導間接問句作補語內容。",
+                    sec: "第七段　結論",
+                    spk: "律師" },
+{ en: "Voici mon conseil : demandez d'abord l'évaluation et, en même temps, envoyez une lettre formelle de mise en demeure pour négocier un règlement amiable. S'ils refusent de transiger, nous saisirons le tribunal avant l'expiration du délai de prescription.",
+                    zh: "我的建議是：先申請評議，同時寄發律師函和證券商談和解；如果談不攏，就趕在時效屆滿前起訴。",
+                    g: "S：vous（省略）／nous｜V：demandez, envoyez（命令式）／saisirons｜O：l'évaluation, une lettre formelle de mise en demeure／le tribunal（saisir 此處為「向……起訴」）。句型：voici mon conseil : 冒號後接兩個命令式給出行動方案；pour négocier（為了談和解）是目的不定式；s'ils refusent de transiger（若談不攏、拒絕和解）；avant l'expiration du délai de prescription（在時效屆滿前）。",
+                    spk: "律師" }
+              ]
+            },
+            {
+              day: 3, date: "2026-12-24", scene: "車禍過失傷害諮詢",
+              sentences: [
+{ en: "Veuillez me raconter en détail comment l'accident s'est produit.",
+                    zh: "請您詳細告訴我事故是怎麼發生的。",
+                    g: "S：vous（省略）｜V：veuillez raconter｜O：me＋comment 引導的子句（內容）。句型：veuillez＋不定式是正式祈使（請……）；comment 引導間接疑問，se produire（發生）用複合過去式 s'est produit。" },
+{ en: "Avez-vous été blessé, et avez-vous déjà consulté un médecin ?",
+                    zh: "您有受傷嗎？已經就醫了嗎？",
+                    g: "S：vous｜V：avez été blessé／avez consulté｜O：無（blessé 為過去分詞表狀態）／un médecin。句型：avez été blessé 是 être 複合過去式加過去分詞（受傷了）；avez-vous déjà consulté 以複合過去式加 déjà（已經）問是否已就醫。" },
+{ en: "Avez-vous le rapport de police et des photos du lieu de l'accident ?",
+                    zh: "您有警方紀錄和現場照片嗎？",
+                    g: "S：vous｜V：avez｜O：le rapport de police et des photos du lieu de l'accident。句型：rapport de police（警方紀錄）；du 是 de＋le 的縮合形；lieu de l'accident（事故現場）是固定說法。" },
+{ en: "La partie adverse pourrait encourir une responsabilité pénale pour blessures par négligence.",
+                    zh: "對方可能面臨過失傷害的刑事責任。",
+                    g: "S：la partie adverse｜V：pourrait encourir｜O：une responsabilité pénale。句型：pourrait 是 pouvoir 的條件式，表「可能」；pour 引出原因；blessures par négligence（過失傷害）是罪名的固定說法。" },
+{ en: "Nous devons d'abord vérifier le délai pour déposer une plainte pénale.",
+                    zh: "我們要先確認提出刑事告訴的期限。",
+                    g: "S：nous｜V：devons vérifier｜O：le délai pour déposer une plainte pénale。句型：devoir＋不定式表義務；délai pour＋不定式（做……的期限）；plainte pénale（刑事告訴）。" }
+              ]
+            },
+            {
+              day: 4, date: "2026-12-26", scene: "不動產諮詢——買房漏水、賣方未揭露",
+              sentences: [
+{ en: "Avez-vous signé un contrat de vente pour cet appartement, et quand l'avez-vous signé ?",
+                    zh: "您有簽訂這間公寓的買賣契約嗎？是什麼時候簽的？",
+                    g: "S：vous｜V：avez signé｜O：un contrat de vente；第二問 O：le（＝le contrat）。句型：avez signé 是複合過去式；l'avez-vous signé 中 le 是直接受詞代名詞，指代 le contrat，置於助動詞之前；contrat de vente（買賣契約）。" },
+{ en: "Le vendeur a-t-il révélé la fuite d'eau avant la vente ?",
+                    zh: "賣方在出售前有揭露漏水問題嗎？",
+                    g: "S：le vendeur｜V：a révélé｜O：la fuite d'eau。句型：a-t-il révélé 是複合過去式的疑問倒裝，兩個母音之間插入 -t-；avant＋名詞（在……之前）；fuite d'eau（漏水）。" },
+{ en: "Veuillez apporter le contrat, les justificatifs de paiement et les photos des dommages.",
+                    zh: "請帶契約、付款紀錄，以及損害的照片。",
+                    g: "S：vous（省略）｜V：veuillez apporter｜O：le contrat, les justificatifs de paiement et les photos des dommages。句型：veuillez＋不定式（請帶來……）是正式祈使；justificatifs de paiement（付款紀錄、憑證）。" },
+{ en: "Nous pouvons exiger du vendeur qu'il répare les dommages ou qu'il réduise le prix de vente.",
+                    zh: "我們可以要求賣方修復損害，或減少買賣價金。",
+                    g: "S：nous｜V：pouvons exiger｜O：du vendeur＋que 子句（qu'il répare les dommages／qu'il réduise le prix）。句型：exiger de quelqu'un que＋虛擬式（要求某人做……）；répare、réduise 都是虛擬式現在式。" },
+{ en: "Si le vendeur refuse, nous pouvons envoyer une lettre formelle d'avocat avant d'intenter un procès.",
+                    zh: "如果賣方拒絕，我們可以在提起訴訟前，先寄發正式的律師函要求處理。",
+                    g: "S：nous（主句）｜V：pouvons envoyer｜O：une lettre formelle d'avocat；si 子句 S：le vendeur｜V：refuse｜O：無。句型：si＋直陳式現在式（refuse）構成條件句；avant de＋不定式（在……之前）；lettre d'avocat 指律師函。" }
+              ]
+            },
+            {
+              day: 5, date: "2026-12-28", scene: "智慧財產諮詢——商標註冊與網路仿冒",
+              sentences: [
+{ en: "Quand avez-vous utilisé cette marque pour la première fois à Taïwan, et l'avez-vous déjà enregistrée ?",
+                    zh: "你最早是什麼時候在台灣使用這個商標的？你已經註冊它了嗎？",
+                    g: "S：vous｜V：avez utilisé／avez enregistrée｜O：cette marque／la（＝la marque）。句型：pour la première fois（第一次）；l'avez-vous enregistrée 中 la 指 la marque（陰性名詞），過去分詞 enregistrée 須與前置的陰性受詞作性數配合。",
+                    spk: "律師" },
+{ en: "Avez-vous découvert quelqu'un vendant en ligne des produits contrefaits sous votre marque ?",
+                    zh: "你有發現有人在網路上販售使用你品牌的仿冒商品嗎？",
+                    g: "S：vous｜V：avez découvert｜O：quelqu'un vendant des produits contrefaits sous votre marque。句型：découvrir quelqu'un＋現在分詞（發現某人正在……）；produits contrefaits（仿冒商品）；en ligne（在網路上）。",
+                    spk: "律師" },
+{ en: "Veuillez apporter votre certificat d'enregistrement de marque et les captures d'écran des annonces litigieuses.",
+                    zh: "請帶來你的商標註冊證，以及侵權商品頁面的截圖。",
+                    g: "S：vous（省略）｜V：veuillez apporter｜O：votre certificat d'enregistrement de marque et les captures d'écran des annonces litigieuses。句型：veuillez＋不定式是正式祈使；capture d'écran（截圖）；litigieux（侵權的、有爭議的）作形容詞修飾 annonces。",
+                    spk: "律師" },
+{ en: "Nous pouvons demander à la plateforme de retirer les annonces et exiger du vendeur qu'il cesse l'atteinte.",
+                    zh: "我們可以要求平台下架那些商品頁面，並要求賣方停止侵權。",
+                    g: "S：nous｜V：pouvons demander／exiger｜O：à la plateforme（de retirer les annonces）／du vendeur（qu'il cesse l'atteinte）。句型：demander à quelqu'un de＋不定式（要求某人做……）；exiger de quelqu'un que＋虛擬式 cesse；cesser l'atteinte（停止侵權）。",
+                    spk: "律師" },
+{ en: "S'ils refusent d'arrêter, nous pouvons intenter un procès et réclamer des dommages et intérêts.",
+                    zh: "如果對方拒絕停止，我們可以提起訴訟，並請求損害賠償。",
+                    g: "S：nous（主句）｜V：pouvons intenter, réclamer｜O：un procès, des dommages et intérêts；si 子句 S：ils｜V：refusent｜O：d'arrêter（不定式片語）。句型：refuser de＋不定式（拒絕做……）；intenter un procès（提起訴訟）；dommages et intérêts（損害賠償）是固定法律用語。",
+                    spk: "律師" }
+              ]
+            },
+            {
+              day: 6, date: "2026-12-29", scene: "不動產諮詢進階——預售屋交屋延遲與驗屋瑕疵",
+              sentences: [
+{ en: "Quand la livraison de la maison était-elle prévue, et de combien de temps le promoteur l'a-t-il retardée ?",
+                    zh: "這間房子原本預定什麼時候交屋？建商已經延遲多久了？",
+                    g: "S：la livraison de la maison／le promoteur｜V：était prévue（被動）／a retardée｜O：無／la（＝la livraison）。句型：était prévue（原定要）用未完成過去式被動形；de combien de temps 以複合過去式問延遲了多久；promoteur（建商）。",
+                    spk: "律師" },
+{ en: "Avez-vous constaté des défauts lors de l'inspection de réception, par exemple des fissures ou des traces d'eau sur les murs ?",
+                    zh: "你在驗屋時有發現任何瑕疵嗎？例如牆壁裂縫或水痕？",
+                    g: "S：vous｜V：avez constaté｜O：des défauts。句型：lors de＋名詞（在……之時）；par exemple 引出例子；fissures（裂縫）、traces d'eau（水痕）。",
+                    spk: "律師" },
+{ en: "Ne signez pas encore le procès-verbal de livraison et conservez la liste d'inspection ainsi que les photos.",
+                    zh: "請先不要簽交屋單，並保留驗屋清單和照片。",
+                    g: "S：vous（省略）｜V：ne signez pas／conservez｜O：le procès-verbal de livraison／la liste d'inspection et les photos。句型：ne signez pas encore（先不要簽）是否定命令式加 encore；conservez（請保留）是並列的肯定命令式。",
+                    spk: "律師" },
+{ en: "Nous pouvons exiger du promoteur qu'il répare chaque défaut avant le versement du solde final.",
+                    zh: "我們可以要求建商在撥付尾款前，先修好每一項瑕疵。",
+                    g: "S：nous｜V：pouvons exiger｜O：du promoteur（qu'il répare chaque défaut）。句型：exiger de quelqu'un que＋虛擬式 répare（要求建商修好）；avant＋名詞短語（在……之前）；solde final（尾款）。",
+                    spk: "律師" },
+{ en: "Si le retard se poursuit, nous pouvons réclamer, conformément au contrat, la pénalité pour livraison tardive, ou résilier le contrat si le retard est grave.",
+                    zh: "如果延遲繼續，我們可以依契約請求遲延交屋的違約金；如果延遲嚴重，也可以解除契約。",
+                    g: "S：nous（主句）｜V：pouvons réclamer／résilier｜O：la pénalité pour livraison tardive／le contrat；si 子句 S：le retard｜V：se poursuit／est。句型：conformément au contrat（依契約）；pénalité（違約金）；résilier le contrat（解除契約）。",
+                    spk: "律師" }
+              ]
+            },
+            {
+              day: 7, date: "2026-12-30", scene: "證券投資糾紛諮詢（進階）",
+              sentences: [
+{ en: "Quand avez-vous remarqué pour la première fois les pertes sur votre compte ?",
+                    zh: "你是什麼時候第一次發現帳戶出現虧損的？",
+                    g: "S：vous｜V：avez remarqué｜O：les pertes sur votre compte。句型：avez remarqué 是複合過去式（注意到）；pour la première fois（第一次）；pertes（虧損）。",
+                    spk: "律師" },
+{ en: "Le courtier vous a-t-il expliqué les risques des opérations sur marge avant que vous n'investissiez ?",
+                    zh: "營業員在你投資前，有說明融資交易的風險嗎？",
+                    g: "S：le courtier｜V：a expliqué｜O：les risques des opérations sur marge（vous 為間接受詞）；avant que 子句 S：vous｜V：investissiez（虛擬式）。句型：avant que＋虛擬式（在……之前），子句中的 n' 是贅飾否定（ne explétif），不表否定；opérations sur marge 指融資交易。",
+                    spk: "律師" },
+{ en: "Veuillez conserver chaque contrat, chaque document de divulgation des risques et chaque appel enregistré.",
+                    zh: "請保留每一份契約、風險揭露文件和通話紀錄。",
+                    g: "S：vous（省略）｜V：veuillez conserver｜O：chaque contrat, chaque document de divulgation des risques et chaque appel enregistré。句型：veuillez＋不定式是正式祈使；chaque 逐一列舉每一份文件；divulgation des risques（風險揭露）；appel enregistré（通話紀錄）。",
+                    spk: "律師" },
+{ en: "Le délai de prescription peut commencer à courir le jour où vous avez découvert la fraude.",
+                    zh: "時效期間可能從你發現詐欺的那一天起算。",
+                    g: "S：le délai de prescription｜V：peut commencer à courir｜O：無（commencer 為自動詞性）。句型：prescription（時效）是法律名詞；commencer à courir（開始起算）是期間起算的固定說法；le jour où（在……的那一天）是關係副詞。",
+                    spk: "律師" },
+{ en: "Si la société propose un règlement amiable, ne signez rien avant que nous ayons examiné le montant.",
+                    zh: "如果公司提出和解，在我們審閱金額之前，先不要簽署。",
+                    g: "S：vous（省略）｜V：ne signez｜O：rien；si 子句 S：la société｜V：propose｜O：un règlement amiable；avant que 子句 S：nous｜V：ayons examiné（虛擬式複合形）｜O：le montant。句型：proposer un règlement amiable（提出和解）；ne signez rien（什麼都不要簽）；avant que＋虛擬式（在我們審閱之前）。",
+                    spk: "律師" }
+              ]
+            }
+          ]
         }
       ];
 
@@ -2369,7 +2592,7 @@
       var GROUPS = [
         { id: "jk", tab: "日韓組", members: "日語・韓語", codes: ["ja", "ko"] },
         { id: "ed", tab: "英德組", members: "英語・德語", codes: ["en", "de"] },
-        { id: "sil", tab: "西義拉組", members: "西語・義大利語・拉丁語", codes: ["es", "it", "la"] }
+        { id: "sil", tab: "西義拉組", members: "西語・義大利語・拉丁語・法語", codes: ["es", "it", "la", "fr"] }
       ];
 
       var tabsEl = document.getElementById("langTabs");
